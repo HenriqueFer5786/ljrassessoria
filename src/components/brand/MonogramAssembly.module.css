@@ -1,0 +1,112 @@
+.stage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid rgb(181 241 219 / 15%);
+  background: radial-gradient(ellipse at 50% 45%, #116e54 0%, #064b39 45%, #052e25 100%);
+}
+
+.halo {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(47 218 157 / 23%), transparent 68%);
+  pointer-events: none;
+}
+
+.orbit {
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgb(196 246 223 / 13%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit::after {
+  content: '';
+  position: absolute;
+  inset: 9%;
+  border: 1px solid rgb(196 246 223 / 9%);
+  border-radius: inherit;
+}
+
+.artwork {
+  position: absolute;
+  inset: 3% 3% 10%;
+}
+
+.fragment,
+.complete {
+  position: absolute;
+}
+
+.fragment img,
+.complete img {
+  object-fit: contain;
+}
+
+.fragment {
+  width: 46%;
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+.letterL { --from-x: -95%; --from-y: -110%; --to-x: -76%; --to-y: -81%; --rotation: -13deg; --delay: 0ms; }
+.letterJ { --from-x: -55%; --from-y: 2%; --to-x: -37%; --to-y: -22%; --rotation: 12deg; --delay: 100ms; }
+.letterR { --from-x: 10%; --from-y: -81%; --to-x: -2%; --to-y: -68%; --rotation: 12deg; --delay: 180ms; }
+.arc { --from-x: -150%; --from-y: -30%; --to-x: -103%; --to-y: -42%; --rotation: -16deg; --delay: 260ms; }
+
+.complete {
+  inset: 7%;
+  opacity: 1;
+  filter: drop-shadow(0 1rem 1.8rem rgb(0 20 13 / 30%));
+}
+
+.caption {
+  position: absolute;
+  inset: auto 1rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  color: #d6eee3;
+  font-size: clamp(.65rem, 1.1vw, .78rem);
+}
+
+.caption > span:first-child {
+  font-weight: 650;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fragment {
+    animation: assemble 2.1s cubic-bezier(.2,.65,.25,1) var(--delay) both;
+  }
+
+  .complete {
+    animation: reveal 2.6s ease both;
+  }
+}
+
+@keyframes assemble {
+  0% { opacity: 0; transform: translate(var(--from-x), var(--from-y)) rotate(var(--rotation)) scale(.85); }
+  22% { opacity: 1; }
+  66% { opacity: 1; transform: translate(var(--to-x), var(--to-y)) rotate(0deg) scale(.82); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(.68); }
+}
+
+@keyframes reveal {
+  0%, 57% { opacity: 0; transform: scale(.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 35rem) {
+  .caption { inset: auto .75rem .65rem; }
+  .caption > span:last-child { display: none; }
+}
