@@ -1,0 +1,7 @@
+export const services = [
+  { slug: 'planos-empresariais', title: 'Planos de saúde empresariais em Alfenas', label: 'Para empresas', description: 'Orientação para empresas que desejam contratar ou avaliar o plano de saúde de sua equipe.', headline: 'Cuidar da sua equipe também é estratégia.', points: ['Entenda as opções disponíveis para o perfil do negócio.', 'Conheça as condições de contratação antes de decidir.', 'Conte com orientação após a contratação.'], profile: 'empresa' },
+  { slug: 'planos-individuais', title: 'Planos de saúde individuais em Alfenas', label: 'Para você', description: 'Assessoria para compreender as opções de planos de saúde disponíveis para seu perfil.', headline: 'Uma escolha de saúde alinhada à sua realidade.', points: ['Entenda as modalidades disponíveis.', 'Esclareça dúvidas sobre rede e carências.', 'Receba orientação durante a contratação.'], profile: 'individual' },
+  { slug: 'planos-familiares', title: 'Planos de saúde familiares em Alfenas', label: 'Para famílias', description: 'Orientação para avaliar opções de planos de saúde considerando as necessidades da sua família.', headline: 'Cuidado começa com uma escolha consciente.', points: ['Converse sobre as necessidades da sua família.', 'Compare as condições das alternativas disponíveis.', 'Conte com acompanhamento após contratar.'], profile: 'familia' },
+] as const;
+
+export type Service = typeof services[number];

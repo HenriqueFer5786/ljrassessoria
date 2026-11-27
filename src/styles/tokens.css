@@ -1,0 +1,16 @@
+:root {
+  --brand: #004b38;
+  --emerald: #0daa82;
+  --green: #08745a;
+  --surface: #f5f8f6;
+  --ink: #1e302b;
+  --white: #fff;
+  --muted: #526960;
+  --border: #d7e4de;
+  --radius: 1rem;
+  --container: 76rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --section-space: clamp(3.5rem, 8vw, 7rem);
+  --font-heading: 'Manrope Variable', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+}
