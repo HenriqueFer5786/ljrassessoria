@@ -4,9 +4,109 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { ScrollWordReveal } from '@/components/ui/ScrollWordReveal';
 
+type Option = {
+  value: string;
+  label: string;
+  icon?: string;
+  hint?: string;
+};
+
+function LuxurySelect({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  options: Option[];
+  onChange: (val: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, []);
+
+  const selectedOption = options.find((o) => o.value === value) || options[0];
+
+  return (
+    <div ref={containerRef} className="relative">
+      <label className="block text-xs font-mono font-semibold text-white/80 uppercase mb-2">
+        {label}
+      </label>
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        className={`w-full px-4 py-3.5 rounded-xl bg-[#081813] border text-left text-white text-sm font-sans flex items-center justify-between transition-all duration-200 shadow-inner ${
+          open ? 'border-emerald-400 ring-2 ring-emerald-400/20' : 'border-white/20 hover:border-white/40'
+        }`}
+      >
+        <div className="flex items-center gap-2.5 truncate">
+          {selectedOption.icon && <span className="text-emerald-400 shrink-0">{selectedOption.icon}</span>}
+          <span className="font-medium text-white truncate">{selectedOption.label}</span>
+        </div>
+        <svg
+          className={`w-4 h-4 text-white/60 transition-transform duration-300 shrink-0 ml-2 ${
+            open ? 'rotate-180 text-emerald-400' : ''
+          }`}
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      {/* Floating Luxury Glass Dropdown Menu */}
+      {open && (
+        <div className="absolute left-0 right-0 top-full mt-2 z-50 bg-[#061510]/95 backdrop-blur-2xl border border-emerald-500/30 rounded-2xl shadow-2xl p-1.5 space-y-1 overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+          {options.map((opt) => {
+            const isSelected = opt.value === value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => {
+                  onChange(opt.value);
+                  setOpen(false);
+                }}
+                className={`w-full px-3.5 py-3 rounded-xl flex items-center justify-between text-left text-sm font-sans transition-all duration-150 ${
+                  isSelected
+                    ? 'bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-500/30 shadow-sm'
+                    : 'text-white/80 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className={isSelected ? 'text-emerald-400' : 'text-white/40'}>
+                    {opt.icon || '✦'}
+                  </span>
+                  <span>{opt.label}</span>
+                </div>
+                {isSelected && (
+                  <span className="text-emerald-400 text-[11px] font-bold font-mono tracking-wider ml-2">
+                    ✓ ATIVO
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function AuraLeadForm() {
   const [name, setName] = useState('');
-  const [profile, setProfile] = useState('Empresarial (PME / MEI)');
+  const [profile, setProfile] = useState('Empresarial (PME ou MEI)');
   const [intent, setIntent] = useState('Reduzir custos do plano atual');
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -28,6 +128,19 @@ export function AuraLeadForm() {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  const profileOptions: Option[] = [
+    { value: 'Empresarial (PME ou MEI)', label: 'Empresarial (PME ou MEI)', icon: '🏢' },
+    { value: 'Familiar (Pais, Filhos e Cônjuge)', label: 'Familiar (Pais, Filhos e Cônjuge)', icon: '👨‍👩‍👧‍👦' },
+    { value: 'Individual ou Profissional Autônomo', label: 'Individual ou Profissional Autônomo', icon: '👤' },
+  ];
+
+  const intentOptions: Option[] = [
+    { value: 'Reduzir custos do plano atual', label: 'Reduzir custos do plano atual', icon: '📉' },
+    { value: 'Trocar de plano sem cumprir carência (Portabilidade)', label: 'Trocar de plano sem cumprir carência (Portabilidade)', icon: '🔄' },
+    { value: 'Contratar um novo plano pela primeira vez', label: 'Contratar um novo plano pela primeira vez', icon: '✨' },
+    { value: 'Auditar faturas e reajustes abusivos', label: 'Auditar faturas e reajustes da minha empresa', icon: '🔍' },
+  ];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -91,7 +204,7 @@ export function AuraLeadForm() {
 
           <form
             onSubmit={handleSubmit}
-            className={`bg-white/5 border border-white/10 backdrop-blur-md rounded-3xl p-6 sm:p-8 text-left max-w-xl mx-auto space-y-4 shadow-xl transition-all duration-700 delay-300 ${
+            className={`bg-white/5 border border-white/10 backdrop-blur-md rounded-3xl p-6 sm:p-8 text-left max-w-xl mx-auto space-y-5 shadow-xl transition-all duration-700 delay-300 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
             }`}
           >
@@ -105,42 +218,25 @@ export function AuraLeadForm() {
                 placeholder="Ex: Carlos Silva"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-4 py-3.5 rounded-xl bg-black/40 border border-white/20 text-white placeholder-white/40 focus:outline-none focus:border-emerald-400 font-sans text-sm transition-colors"
+                className="w-full px-4 py-3.5 rounded-xl bg-[#081813] border border-white/20 text-white placeholder-white/40 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 font-sans text-sm transition-all"
               />
             </div>
 
-            <div>
-              <label htmlFor="leadProfile" className="block text-xs font-mono font-semibold text-white/80 uppercase mb-2">
-                Perfil de Atendimento
-              </label>
-              <select
-                id="leadProfile"
-                value={profile}
-                onChange={(e) => setProfile(e.target.value)}
-                className="w-full px-4 py-3.5 rounded-xl bg-[#081813] border border-white/20 text-white focus:outline-none focus:border-emerald-400 font-sans text-sm transition-colors"
-              >
-                <option value="Empresarial (PME / MEI)">Empresarial (PME ou MEI)</option>
-                <option value="Familiar">Familiar (Pais, Filhos e Cônjuge)</option>
-                <option value="Individual / Autônomo">Individual ou Profissional Autônomo</option>
-              </select>
-            </div>
+            {/* Custom Luxury Select 1: Perfil de Atendimento */}
+            <LuxurySelect
+              label="Perfil de Atendimento"
+              value={profile}
+              options={profileOptions}
+              onChange={setProfile}
+            />
 
-            <div>
-              <label htmlFor="leadIntent" className="block text-xs font-mono font-semibold text-white/80 uppercase mb-2">
-                Qual é o seu objetivo principal?
-              </label>
-              <select
-                id="leadIntent"
-                value={intent}
-                onChange={(e) => setIntent(e.target.value)}
-                className="w-full px-4 py-3.5 rounded-xl bg-[#081813] border border-white/20 text-white focus:outline-none focus:border-emerald-400 font-sans text-sm transition-colors"
-              >
-                <option value="Reduzir custos do plano atual">Reduzir custos do plano atual</option>
-                <option value="Trocar de plano sem cumprir carência">Trocar de plano sem cumprir carência (Portabilidade)</option>
-                <option value="Contratar um novo plano pela primeira vez">Contratar um novo plano pela primeira vez</option>
-                <option value="Auditar faturas e reajustes abusivos">Auditar faturas e reajustes da minha empresa</option>
-              </select>
-            </div>
+            {/* Custom Luxury Select 2: Objetivo Principal */}
+            <LuxurySelect
+              label="Qual é o seu objetivo principal?"
+              value={intent}
+              options={intentOptions}
+              onChange={setIntent}
+            />
 
             <button
               type="submit"
