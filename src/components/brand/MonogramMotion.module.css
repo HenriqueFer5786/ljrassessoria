@@ -1,0 +1,344 @@
+.stageContainer {
+  --mouse-x: 0;
+  --mouse-y: 0;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --sheen-x: 50%;
+  --sheen-y: 50%;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 430px;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  perspective: 1000px;
+  user-select: none;
+}
+
+/* 3D Rotating Stage */
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.4, 1);
+  border-radius: clamp(1.4rem, 2.5vw, 2.2rem);
+  background: radial-gradient(circle at var(--sheen-x, 50%) var(--sheen-y, 50%), rgba(20, 140, 105, 0.28) 0%, rgba(4, 55, 41, 0.95) 55%, #02231b 100%);
+  border: 1px solid rgba(169, 232, 207, 0.2);
+  box-shadow:
+    0 16px 40px -10px rgba(0, 18, 12, 0.65),
+    0 0 50px -15px rgba(13, 170, 130, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ambient Lights */
+.ambientGlow {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(169, 232, 207, 0.22) 0%, rgba(13, 170, 130, 0.12) 40%, transparent 70%);
+  filter: blur(28px);
+  pointer-events: none;
+  transform: translateZ(-20px);
+}
+
+.specularSheen {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 240px at var(--sheen-x, 50%) var(--sheen-y, 50%), rgba(255, 255, 255, 0.12), transparent 75%);
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+.orbitalRing {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  border: 1px dashed rgba(169, 232, 207, 0.2);
+  pointer-events: none;
+  transform: translateZ(-15px);
+  animation: spinSlow 45s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: translateZ(-15px) rotate(0deg); }
+  to { transform: translateZ(-15px) rotate(360deg); }
+}
+
+/* Monogram 3D Canvas */
+.monogramCanvas {
+  position: relative;
+  width: 64%;
+  aspect-ratio: 1 / 1;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: levitate 5s ease-in-out infinite alternate;
+}
+
+@keyframes levitate {
+  0% { transform: translate3d(0, -4px, 15px); }
+  100% { transform: translate3d(0, 4px, 15px); }
+}
+
+.imageFit {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+}
+
+/* Individual Part Layers */
+.partLayer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform-style: preserve-3d;
+  transform: scale(0.65) translate3d(0, 0, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.5s ease;
+  pointer-events: none;
+}
+
+.partLayer.visible {
+  opacity: 1;
+  pointer-events: auto;
+  filter: drop-shadow(0 12px 20px rgba(0, 15, 10, 0.55));
+}
+
+/* Specific Entrance Trajectories for each part */
+.layerL {
+  transform: translate3d(calc(var(--mouse-x, 0) * 12px), calc(var(--mouse-y, 0) * 12px), 35px);
+}
+.layerL:not(.visible) {
+  transform: translate3d(-40px, -40px, 80px) rotate(-15deg) scale(0.6);
+  opacity: 0;
+}
+
+.layerJ {
+  transform: translate3d(calc(var(--mouse-x, 0) * 8px), calc(var(--mouse-y, 0) * 8px), 25px);
+}
+.layerJ:not(.visible) {
+  transform: translate3d(0, 50px, 60px) scale(0.6);
+  opacity: 0;
+}
+
+.layerR {
+  transform: translate3d(calc(var(--mouse-x, 0) * 10px), calc(var(--mouse-y, 0) * 10px), 40px);
+}
+.layerR:not(.visible) {
+  transform: translate3d(45px, -20px, 70px) rotate(12deg) scale(0.6);
+  opacity: 0;
+}
+
+.layerArc {
+  transform: translate3d(calc(var(--mouse-x, 0) * 16px), calc(var(--mouse-y, 0) * 16px), 50px);
+}
+.layerArc:not(.visible) {
+  transform: translate3d(-30px, -50px, 90px) rotate(-20deg) scale(0.5);
+  opacity: 0;
+}
+
+/* Master Unified Monogram */
+.masterLayer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translate3d(calc(var(--mouse-x, 0) * 12px), calc(var(--mouse-y, 0) * 12px), 30px);
+  transition: opacity 0.6s ease, transform 0.2s ease-out;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 28px rgba(0, 18, 12, 0.65));
+}
+
+.masterVisible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Flash on completion */
+.completionFlare {
+  position: absolute;
+  inset: -20%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(169, 232, 207, 0.8) 0%, rgba(52, 211, 153, 0.3) 40%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateZ(60px) scale(0.7);
+  transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.1, 0.8, 0.3, 1);
+}
+
+.flareActive {
+  opacity: 0.9;
+  transform: translateZ(60px) scale(1.3);
+}
+
+/* 3D Exploded View */
+.exploded .layerL {
+  transform: translate3d(calc(-20% + var(--mouse-x, 0) * 16px), calc(8% + var(--mouse-y, 0) * 16px), 70px) rotate(-6deg) scale(0.92) !important;
+}
+.exploded .layerJ {
+  transform: translate3d(calc(6% + var(--mouse-x, 0) * 12px), calc(20% + var(--mouse-y, 0) * 12px), 55px) rotate(6deg) scale(0.92) !important;
+}
+.exploded .layerR {
+  transform: translate3d(calc(22% + var(--mouse-x, 0) * 18px), calc(-8% + var(--mouse-y, 0) * 18px), 80px) rotate(8deg) scale(0.94) !important;
+}
+.exploded .layerArc {
+  transform: translate3d(calc(-14% + var(--mouse-x, 0) * 22px), calc(-20% + var(--mouse-y, 0) * 22px), 95px) rotate(-10deg) scale(0.95) !important;
+}
+.exploded .masterLayer {
+  opacity: 0 !important;
+}
+
+/* Floating Badges */
+.floatingBadge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.75rem;
+  background: rgba(4, 45, 34, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(169, 232, 207, 0.28);
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #ffffff;
+  pointer-events: none;
+  box-shadow: 0 8px 20px -4px rgba(0, 16, 10, 0.5);
+}
+
+.badgeSpark {
+  color: #34d399;
+}
+
+.pulseDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 6px #34d399;
+}
+
+.badgeTopRight {
+  top: 10%;
+  right: 6%;
+  transform: translate3d(calc(var(--mouse-x, 0) * 14px), calc(var(--mouse-y, 0) * 14px), 65px);
+}
+
+.badgeBottomLeft {
+  bottom: 18%;
+  left: 6%;
+  transform: translate3d(calc(var(--mouse-x, 0) * -12px), calc(var(--mouse-y, 0) * -12px), 70px);
+}
+
+/* Interactive Timeline Bar */
+.timelineBar {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  transform: translateZ(35px);
+}
+
+.stepPills {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pillBtn {
+  min-width: 1.85rem;
+  height: 1.85rem;
+  padding-inline: 0.45rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(169, 232, 207, 0.25);
+  background: rgba(13, 170, 130, 0.12);
+  color: #d4eae0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(6px);
+}
+
+.pillBtn:hover {
+  border-color: #a9e8cf;
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+.pillActive {
+  background: #0daa82;
+  color: #ffffff;
+  border-color: #34d399;
+  box-shadow: 0 0 10px rgba(13, 170, 130, 0.6);
+  transform: scale(1.12);
+}
+
+.pillDone {
+  border-color: rgba(52, 211, 153, 0.5);
+  color: #a9e8cf;
+}
+
+.timelineActions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.actionBtn,
+.replayBtn {
+  padding: 0.35rem 0.65rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(169, 232, 207, 0.3);
+  background: rgba(13, 170, 130, 0.15);
+  color: #e1f5eb;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(6px);
+}
+
+.actionBtn:hover,
+.replayBtn:hover {
+  background: rgba(13, 170, 130, 0.35);
+  border-color: #a9e8cf;
+  color: #ffffff;
+}
+
+.actionActive {
+  background: #0daa82;
+  color: #ffffff;
+  border-color: #34d399;
+}
+
+@media (max-width: 480px) {
+  .stageContainer {
+    max-width: 320px;
+  }
+  .floatingBadge {
+    display: none;
+  }
+  .timelineBar {
+    bottom: 0.5rem;
+    left: 0.5rem;
+    right: 0.5rem;
+  }
+}

@@ -1,25 +1,47 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import '@fontsource-variable/manrope';
-import '@fontsource-variable/inter';
+import { Urbanist, Caveat, Inter } from 'next/font/google';
 import '@/styles/globals.css';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { organizationSchema } from '@/lib/seo';
 import { site } from '@/config/site';
 
+const urbanist = Urbanist({
+  subsets: ['latin'],
+  variable: '--font-urbanist',
+  weight: ['400', '500', '600', '700', '800'],
+  display: 'swap',
+});
+
+const caveat = Caveat({
+  subsets: ['latin'],
+  variable: '--font-caveat',
+  weight: ['500', '600', '700'],
+  display: 'swap',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  weight: ['300', '400', '500', '600', '700', '800'],
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
-  title: site.name,
-  description: site.description,
+  title: 'LJR Assessoria — Planos de Saúde para Empresas, Você e Famílias',
+  description: 'Consultoria especializada em planos de saúde em Alfenas e região. Análise técnica, redução de custos e pós-venda contínuo sem custo para o cliente.',
   ...(site.origin ? { metadataBase: new URL(site.origin) } : {}),
   robots: { index: site.indexable, follow: site.indexable },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return <html lang="pt-BR"><body>
-    <a className="skip-link" href="#main-content">Ir para o conteúdo</a>
-    <JsonLd data={organizationSchema()} />
-    <Header /><main id="main-content">{children}</main><Footer />
-  </body></html>;
+  return (
+    <html lang="pt-BR" className={`${urbanist.variable} ${caveat.variable} ${inter.variable} scroll-smooth`}>
+      <body className="bg-[#ececea] text-[#111111] antialiased overflow-x-hidden selection:bg-[#ff5a3d] selection:text-white">
+        <a className="skip-link" href="#main-content">Ir para o conteúdo</a>
+        <JsonLd data={organizationSchema()} />
+        <main id="main-content">{children}</main>
+      </body>
+    </html>
+  );
 }
