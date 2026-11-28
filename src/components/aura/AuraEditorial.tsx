@@ -2,6 +2,40 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 
+function ScrollWordReveal({
+  text,
+  active,
+  startDelay = 0,
+  speed = 35,
+  className = '',
+}: {
+  text: string;
+  active: boolean;
+  startDelay?: number;
+  speed?: number;
+  className?: string;
+}) {
+  const words = text.split(' ');
+  return (
+    <span className={className}>
+      {words.map((word, i) => (
+        <span
+          key={i}
+          className={`inline-block mr-[0.25em] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            active ? 'opacity-100 translate-y-0 blur-0' : 'opacity-0 translate-y-2.5 blur-[4px]'
+          }`}
+          style={{
+            transitionDelay: active ? `${startDelay + i * speed}ms` : '0ms',
+            willChange: 'transform, opacity, filter',
+          }}
+        >
+          {word}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function AuraEditorial() {
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -43,16 +77,17 @@ export function AuraEditorial() {
           </span>
         </div>
 
-        {/* Main Headline */}
-        <h2
-          className={`text-3xl sm:text-5xl lg:text-6xl font-urbanist font-bold text-[#111111] tracking-tight leading-[1.08] mb-10 transition-all duration-700 delay-150 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            isVisible ? 'opacity-100 translate-y-0 blur-0' : 'opacity-0 translate-y-8 blur-sm'
-          }`}
-        >
-          Contratar um plano de saúde sem assessoria especializada é assumir o risco de reajustes abusivos e surpresas em carências.
+        {/* Main Headline with Word-by-Word Typing Entrance on Scroll */}
+        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-urbanist font-bold text-[#111111] tracking-tight leading-[1.08] mb-10">
+          <ScrollWordReveal
+            text="Contratar um plano de saúde sem assessoria especializada é assumir o risco de reajustes abusivos e surpresas em carências."
+            active={isVisible}
+            startDelay={150}
+            speed={40}
+          />
         </h2>
 
-        {/* Modern 2-Column Cards with Progressive Reveal */}
+        {/* Modern 2-Column Cards with Progressive Word Reveal */}
         <div className="grid sm:grid-cols-2 gap-6 pt-4">
           {/* Card 1 */}
           <div
@@ -67,7 +102,12 @@ export function AuraEditorial() {
               </span>
             </div>
             <p className="text-[#555] font-sans text-base sm:text-[17px] leading-relaxed">
-              Na LJR Assessoria, não atuamos como meros corretores de venda rápida. Fazemos uma auditoria completa das suas necessidades de rede hospitalar, carências contratuais e perfil de utilização.
+              <ScrollWordReveal
+                text="Na LJR Assessoria, não atuamos como meros corretores de venda rápida. Fazemos uma auditoria completa das suas necessidades de rede hospitalar, carências contratuais e perfil de utilização."
+                active={isVisible}
+                startDelay={600}
+                speed={18}
+              />
             </p>
           </div>
 
@@ -84,7 +124,12 @@ export function AuraEditorial() {
               </span>
             </div>
             <p className="text-[#555] font-sans text-base sm:text-[17px] leading-relaxed">
-              O nosso compromisso permanece após a assinatura: acompanhamos seu plano de saúde o ano todo, auxiliando em liberações médicas, inclusões de beneficiários e renegociação de reajustes.
+              <ScrollWordReveal
+                text="O nosso compromisso permanece após a assinatura: acompanhamos seu plano de saúde o ano todo, auxiliando em liberações médicas, inclusões de beneficiários e renegociação de reajustes."
+                active={isVisible}
+                startDelay={850}
+                speed={18}
+              />
             </p>
           </div>
         </div>
