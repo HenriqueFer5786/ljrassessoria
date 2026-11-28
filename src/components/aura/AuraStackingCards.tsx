@@ -1,6 +1,30 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect, useRef, useState } from 'react';
+import { ScrollWordReveal } from '@/components/ui/ScrollWordReveal';
 
 export function AuraStackingCards() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   const cards = [
     {
       step: '01',
@@ -35,16 +59,30 @@ export function AuraStackingCards() {
   ];
 
   return (
-    <section id="solucoes" className="max-w-[1240px] mx-auto px-6 py-20">
+    <section ref={sectionRef} id="solucoes" className="max-w-[1240px] mx-auto px-6 py-20">
       <div className="text-center max-w-2xl mx-auto mb-16">
-        <span className="font-caveat text-2xl text-[#ff5a3d] block mb-2">
+        <span
+          className={`font-caveat text-2xl text-[#ff5a3d] block mb-2 transition-all duration-700 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+          }`}
+        >
           ( modalidades sob medida )
         </span>
         <h2 className="text-3xl sm:text-5xl font-urbanist font-extrabold text-[#111111] tracking-tight">
-          Nossas Soluções em Saúde
+          <ScrollWordReveal
+            text="Nossas Soluções em Saúde"
+            active={isVisible}
+            startDelay={150}
+            speed={40}
+          />
         </h2>
         <p className="mt-4 text-[#666] font-sans text-base sm:text-lg">
-          Cada perfil exige uma estratégia diferente. Conheça as principais modalidades atendidas pela LJR.
+          <ScrollWordReveal
+            text="Cada perfil exige uma estratégia diferente. Conheça as principais modalidades atendidas pela LJR."
+            active={isVisible}
+            startDelay={350}
+            speed={20}
+          />
         </p>
       </div>
 
@@ -53,7 +91,7 @@ export function AuraStackingCards() {
         {cards.map((c, i) => (
           <div
             key={i}
-            className={`sticky top-24 rounded-[32px] p-8 sm:p-12 text-white shadow-2xl bg-gradient-to-br ${c.bgGradient} border border-white/10`}
+            className={`sticky top-24 rounded-[32px] p-8 sm:p-12 text-white shadow-2xl bg-gradient-to-br ${c.bgGradient} border border-white/10 transition-all duration-700 hover:scale-[1.01]`}
             style={{
               zIndex: 10 + i,
             }}
@@ -73,7 +111,12 @@ export function AuraStackingCards() {
                 </div>
 
                 <h3 className="text-2xl sm:text-4xl font-urbanist font-bold tracking-tight text-white mb-2">
-                  {c.title}
+                  <ScrollWordReveal
+                    text={c.title}
+                    active={isVisible}
+                    startDelay={500 + i * 200}
+                    speed={35}
+                  />
                 </h3>
                 <p className="text-sm sm:text-base text-white/60 font-sans mb-4">
                   {c.subtitle}
@@ -84,8 +127,8 @@ export function AuraStackingCards() {
 
                 <div className="grid sm:grid-cols-2 gap-3 text-sm text-white/90">
                   {c.benefits.map((b, idx) => (
-                    <div key={idx} className="flex items-center gap-2">
-                      <span style={{ color: c.accentColor }}>✓</span>
+                    <div key={idx} className="flex items-center gap-2 group/item">
+                      <span className="transition-transform duration-300 group-hover/item:scale-125" style={{ color: c.accentColor }}>✓</span>
                       <span>{b}</span>
                     </div>
                   ))}

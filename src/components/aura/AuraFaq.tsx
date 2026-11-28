@@ -1,9 +1,30 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { ScrollWordReveal } from '@/components/ui/ScrollWordReveal';
 
 export function AuraFaq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const faqs = [
     {
@@ -29,17 +50,31 @@ export function AuraFaq() {
   ];
 
   return (
-    <section id="faq" className="max-w-[1240px] mx-auto px-6 py-20">
+    <section ref={sectionRef} id="faq" className="max-w-[1240px] mx-auto px-6 py-20">
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-16">
-          <span className="font-caveat text-2xl text-[#ff5a3d] block mb-2">
+          <span
+            className={`font-caveat text-2xl text-[#ff5a3d] block mb-2 transition-all duration-700 ${
+              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+            }`}
+          >
             ( tire suas dúvidas )
           </span>
           <h2 className="text-3xl sm:text-5xl font-urbanist font-extrabold text-[#111111] tracking-tight">
-            Perguntas Frequentes
+            <ScrollWordReveal
+              text="Perguntas Frequentes"
+              active={isVisible}
+              startDelay={150}
+              speed={40}
+            />
           </h2>
           <p className="mt-4 text-[#666] font-sans text-base">
-            Tudo o que você precisa saber sobre como funciona a assessoria.
+            <ScrollWordReveal
+              text="Tudo o que você precisa saber sobre como funciona a assessoria."
+              active={isVisible}
+              startDelay={300}
+              speed={25}
+            />
           </p>
         </div>
 
@@ -49,7 +84,12 @@ export function AuraFaq() {
             return (
               <div
                 key={idx}
-                className="bg-white rounded-2xl border border-black/5 overflow-hidden transition-all duration-300 shadow-sm"
+                className={`bg-white/80 backdrop-blur-md rounded-2xl border border-black/5 overflow-hidden transition-all duration-500 shadow-sm hover:shadow-md ${
+                  isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                }`}
+                style={{
+                  transitionDelay: isVisible ? `${250 + idx * 80}ms` : '0ms',
+                }}
               >
                 <button
                   type="button"
@@ -57,12 +97,12 @@ export function AuraFaq() {
                   className="w-full text-left p-6 sm:p-7 flex items-center justify-between gap-4 font-urbanist font-bold text-lg sm:text-xl text-[#111111] hover:text-[#ff5a3d] transition-colors"
                 >
                   <span>{faq.q}</span>
-                  <span className="text-2xl text-[#888] shrink-0 font-mono">
+                  <span className={`text-2xl text-[#888] shrink-0 font-mono transition-transform duration-300 ${isOpen ? 'rotate-180 text-[#ff5a3d]' : ''}`}>
                     {isOpen ? '−' : '+'}
                   </span>
                 </button>
                 {isOpen && (
-                  <div className="px-6 pb-6 sm:px-7 sm:pb-7 text-[#666] font-sans text-base leading-relaxed border-t border-black/5 pt-4">
+                  <div className="px-6 pb-6 sm:px-7 sm:pb-7 text-[#666] font-sans text-base leading-relaxed border-t border-black/5 pt-4 animate-[fadeIn_0.3s_ease-out]">
                     {faq.a}
                   </div>
                 )}

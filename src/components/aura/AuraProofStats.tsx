@@ -2,40 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-
-function ScrollWordReveal({
-  text,
-  active,
-  startDelay = 0,
-  speed = 30,
-  className = '',
-}: {
-  text: string;
-  active: boolean;
-  startDelay?: number;
-  speed?: number;
-  className?: string;
-}) {
-  const words = text.split(' ');
-  return (
-    <span className={className}>
-      {words.map((word, i) => (
-        <span
-          key={i}
-          className={`inline-block mr-[0.25em] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            active ? 'opacity-100 translate-y-0 blur-0' : 'opacity-0 translate-y-2 blur-[3px]'
-          }`}
-          style={{
-            transitionDelay: active ? `${startDelay + i * speed}ms` : '0ms',
-            willChange: 'transform, opacity, filter',
-          }}
-        >
-          {word}
-        </span>
-      ))}
-    </span>
-  );
-}
+import { ScrollWordReveal } from '@/components/ui/ScrollWordReveal';
 
 function useCounter(target: number, duration: number, active: boolean) {
   const [count, setCount] = useState(0);
