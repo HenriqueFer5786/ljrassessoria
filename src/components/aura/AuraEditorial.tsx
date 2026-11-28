@@ -1,24 +1,92 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect, useRef, useState } from 'react';
 
 export function AuraEditorial() {
-  return (
-    <section id="diferenciais" className="max-w-[1240px] mx-auto px-6 py-20">
-      <div className="max-w-4xl mx-auto">
-        <span className="font-caveat text-2xl sm:text-3xl text-[#ff5a3d] block mb-4">
-          ( do problema à solução )
-        </span>
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
 
-        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-urbanist font-bold text-[#111111] tracking-tight leading-[1.08] mb-8">
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="diferenciais"
+      className="max-w-[1240px] mx-auto px-6 py-20 relative overflow-hidden"
+    >
+      <div className="max-w-4xl mx-auto">
+        {/* Editorial cursive label */}
+        <div
+          className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            isVisible ? 'opacity-100 translate-y-0 blur-0' : 'opacity-0 translate-y-6 blur-sm'
+          }`}
+        >
+          <span className="font-caveat text-2xl sm:text-3xl text-[#ff5a3d] inline-flex items-center gap-2 mb-4">
+            <span>( do problema à solução )</span>
+            <span className="w-8 h-[1px] bg-[#ff5a3d]/40"></span>
+          </span>
+        </div>
+
+        {/* Main Headline */}
+        <h2
+          className={`text-3xl sm:text-5xl lg:text-6xl font-urbanist font-bold text-[#111111] tracking-tight leading-[1.08] mb-10 transition-all duration-700 delay-150 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            isVisible ? 'opacity-100 translate-y-0 blur-0' : 'opacity-0 translate-y-8 blur-sm'
+          }`}
+        >
           Contratar um plano de saúde sem assessoria especializada é assumir o risco de reajustes abusivos e surpresas em carências.
         </h2>
 
-        <div className="grid sm:grid-cols-2 gap-8 text-[#555] font-sans text-base sm:text-lg leading-relaxed pt-4 border-t border-black/10">
-          <p>
-            Na LJR Assessoria, não atuamos como meros corretores de venda rápida. Fazemos uma auditoria completa das suas necessidades de rede hospitalar, carências contratuais e perfil de utilização.
-          </p>
-          <p>
-            O nosso compromisso permanece após a assinatura: acompanhamos seu plano de saúde o ano todo, auxiliando em liberações médicas, inclusões de beneficiários e renegociação de reajustes.
-          </p>
+        {/* Modern 2-Column Cards with Progressive Reveal */}
+        <div className="grid sm:grid-cols-2 gap-6 pt-4">
+          {/* Card 1 */}
+          <div
+            className={`bg-white/70 backdrop-blur-md rounded-2xl p-6 sm:p-7 border border-black/5 shadow-sm hover:shadow-xl hover:bg-white hover:-translate-y-1 transition-all duration-700 delay-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              isVisible ? 'opacity-100 translate-y-0 blur-0' : 'opacity-0 translate-y-8 blur-sm'
+            }`}
+          >
+            <div className="flex items-center gap-2 mb-3">
+              <span className="w-2 h-2 rounded-full bg-[#0daa82]"></span>
+              <span className="text-xs font-mono font-bold tracking-wider text-[#004b38] uppercase">
+                Auditoria Isenta
+              </span>
+            </div>
+            <p className="text-[#555] font-sans text-base sm:text-[17px] leading-relaxed">
+              Na LJR Assessoria, não atuamos como meros corretores de venda rápida. Fazemos uma auditoria completa das suas necessidades de rede hospitalar, carências contratuais e perfil de utilização.
+            </p>
+          </div>
+
+          {/* Card 2 */}
+          <div
+            className={`bg-white/70 backdrop-blur-md rounded-2xl p-6 sm:p-7 border border-black/5 shadow-sm hover:shadow-xl hover:bg-white hover:-translate-y-1 transition-all duration-700 delay-450 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              isVisible ? 'opacity-100 translate-y-0 blur-0' : 'opacity-0 translate-y-8 blur-sm'
+            }`}
+          >
+            <div className="flex items-center gap-2 mb-3">
+              <span className="w-2 h-2 rounded-full bg-[#ff5a3d]"></span>
+              <span className="text-xs font-mono font-bold tracking-wider text-[#ff5a3d] uppercase">
+                Acompanhamento Contínuo
+              </span>
+            </div>
+            <p className="text-[#555] font-sans text-base sm:text-[17px] leading-relaxed">
+              O nosso compromisso permanece após a assinatura: acompanhamos seu plano de saúde o ano todo, auxiliando em liberações médicas, inclusões de beneficiários e renegociação de reajustes.
+            </p>
+          </div>
         </div>
       </div>
     </section>
