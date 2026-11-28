@@ -1,24 +1,15 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React from 'react';
 import Image from 'next/image';
+import { TypeReveal } from '@/components/ui/TypeReveal';
 
 export function AuraHero() {
-  useEffect(() => {
-    // Trigger staggered entrance for words
-    const words = document.querySelectorAll('.aura-word');
-    words.forEach((w, i) => {
-      setTimeout(() => {
-        w.classList.add('in');
-      }, 70 * i);
-    });
-  }, []);
-
   return (
     <>
       {/* Status Badge */}
       <div className="relative z-30 flex justify-center -mb-4 mt-24 sm:mt-28 px-4">
-        <div className="bg-[#0a0a0a] text-white text-xs font-medium pl-2.5 pr-4 py-1.5 rounded-full flex items-center gap-2.5 shadow-xl shadow-black/20 font-sans border border-white/10">
+        <div className="bg-[#0a0a0a] text-white text-xs font-medium pl-2.5 pr-4 py-1.5 rounded-full flex items-center gap-2.5 shadow-xl shadow-black/20 font-sans border border-white/10 animate-fade-in">
           <div className="relative w-5 h-5 shrink-0">
             <Image
               src="/images/brand/monograma-color.png"
@@ -35,7 +26,7 @@ export function AuraHero() {
       {/* Hero Content */}
       <section className="relative max-w-[1240px] mx-auto px-6 pt-12 pb-12 text-center">
         {/* Social Trust Bar with Brand Monogram */}
-        <div className="flex items-center justify-center gap-3 mb-8">
+        <div className="flex items-center justify-center gap-3 mb-8 animate-fade-in">
           <div className="flex -space-x-1.5 items-center">
             <div className="w-8 h-8 rounded-full border-2 border-[#ececea] bg-white p-1 shadow-sm relative">
               <Image src="/images/brand/monograma-color.png" alt="LJR" fill className="object-contain p-0.5" />
@@ -52,12 +43,12 @@ export function AuraHero() {
           </p>
         </div>
 
-        {/* Giant Dynamic Headline */}
+        {/* Giant Dynamic Headline with Letter-by-Letter Typing Animation */}
         <h1 className="font-semibold tracking-tight mx-auto max-w-5xl leading-[0.98]">
           <span className="block text-[2.75rem] sm:text-7xl lg:text-[5.5rem] font-urbanist font-semibold tracking-tight">
-            <span className="aura-word in">Seu</span>{' '}
+            <TypeReveal text="Seu" delay={120} interval={35} />{' '}
             <span
-              className="inline-flex align-middle items-center justify-center px-4 h-9 sm:h-12 lg:h-14 rounded-full mx-1.5 overflow-hidden relative -translate-y-1 shadow-lg shadow-[#ff5a3d]/25"
+              className="inline-flex align-middle items-center justify-center px-4 h-9 sm:h-12 lg:h-14 rounded-full mx-1.5 overflow-hidden relative -translate-y-1 shadow-lg shadow-[#ff5a3d]/25 animate-pop-in"
               style={{ background: 'linear-gradient(135deg, #ff5a3d, #c22f16)' }}
             >
               <span className="text-white text-xs sm:text-sm font-semibold tracking-wider font-mono">
@@ -65,28 +56,34 @@ export function AuraHero() {
               </span>
             </span>{' '}
             <span className="text-[#ff5a3d] font-urbanist font-semibold tracking-tight">
-              <span className="aura-word in">Plano</span> <span className="aura-word in">de</span> <span className="aura-word in">Saúde</span>
+              <TypeReveal text="Plano de Saúde" delay={600} interval={30} />
             </span>
           </span>
+
           <span className="block text-[2.75rem] sm:text-7xl lg:text-[5.5rem] mt-1 font-urbanist font-semibold tracking-tight">
             <span className="text-[#9a9a9a] font-urbanist font-semibold tracking-tight">
-              <span className="aura-word in">com</span>
+              <TypeReveal text="com" delay={1150} interval={30} />
             </span>{' '}
-            <span className="aura-word in">Escolha</span> <span className="aura-word in">Consciente</span>
+            <TypeReveal text="Escolha Consciente" delay={1280} interval={28} />
           </span>
+
           <span className="block text-[2.75rem] sm:text-7xl lg:text-[5.5rem] mt-1 font-urbanist font-semibold tracking-tight">
             <span className="text-[#9a9a9a] font-urbanist font-semibold tracking-tight">
-              <span className="aura-word in">e</span>
+              <TypeReveal text="e" delay={1850} interval={30} />
             </span>{' '}
-            <span className="aura-word in">Pós-Venda</span> <span className="aura-word in">Ativo</span>
+            <TypeReveal text="Pós-Venda Ativo" delay={1950} interval={28} />
           </span>
         </h1>
 
         <p className="mt-8 text-base sm:text-lg text-[#6f6f6f] max-w-xl mx-auto leading-relaxed font-sans">
-          Orientação especializada para empresas, pessoas e famílias. Da análise técnica de carências e redes ao acompanhamento contínuo após a contratação.
+          <TypeReveal
+            text="Orientação especializada para empresas, pessoas e famílias. Da análise técnica de carências e redes ao acompanhamento contínuo após a contratação."
+            delay={2450}
+            interval={8}
+          />
         </p>
 
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 animate-fade-in-delayed">
           <a
             href="#contato"
             className="group bg-[#111111] text-white text-sm font-medium px-7 py-3.5 rounded-full shadow-xl shadow-black/25 flex items-center gap-2 hover:bg-black transition-all duration-300 hover:scale-105 active:scale-95 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-[#ff5a3d]/40 font-sans"
