@@ -156,3 +156,31 @@
 @media (prefers-reduced-motion: reduce) {
   .journey { transition: none; }
 }
+
+.title > span:first-child {
+  display: inline;
+  color: inherit;
+  font-weight: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eyebrow,
+  .actions,
+  .proof,
+  .journey {
+    animation: hero-enter 480ms cubic-bezier(.2,.75,.25,1) both;
+  }
+
+  .eyebrow { animation-delay: 60ms; }
+  .actions { animation-delay: 2210ms; }
+  .proof { animation-delay: 2350ms; }
+  .journey { animation-delay: 2480ms; }
+  .journey[data-order="1"] { animation-delay: 2590ms; }
+  .journey[data-order="2"] { animation-delay: 2700ms; }
+  .actions:focus-within, .journey:focus-visible { animation: none; }
+}
+
+@keyframes hero-enter {
+  from { opacity: 0; transform: translateY(12px); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}

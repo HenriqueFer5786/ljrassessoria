@@ -1,0 +1,34 @@
+.root {
+  position: relative;
+}
+
+.accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.character {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .character {
+    animation: type-in 120ms ease-out var(--type-delay) both;
+  }
+}
+
+@keyframes type-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
