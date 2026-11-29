@@ -25,9 +25,9 @@ export function AuraHero() {
       </div>
 
       {/* Hero Content Section */}
-      <section className="relative max-w-[1440px] mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-12 flex flex-col items-center justify-center text-center">
+      <section className="relative max-w-[1320px] mx-auto px-4 sm:px-6 pt-10 sm:pt-12 pb-12 flex flex-col items-center justify-center text-center">
         {/* Social Trust Bar with Brand Monogram */}
-        <div className="flex items-center justify-center gap-3 mb-6 sm:mb-8 animate-fade-in">
+        <div className="flex items-center justify-center gap-3 mb-5 sm:mb-6 animate-fade-in">
           <div className="flex -space-x-1.5 items-center">
             <div className="w-8 h-8 rounded-full border-2 border-[#ececea] bg-white p-1 shadow-sm relative">
               <Image src="/images/brand/monograma-color.png" alt="LJR" fill className="object-contain p-0.5" />
@@ -45,20 +45,20 @@ export function AuraHero() {
         </div>
 
         {/* Centralized Animated Monogram Assembly (Slide 05 - Brand Experience) */}
-        <div className="flex justify-center items-center mb-6 sm:mb-8">
-          <AuraLogoAssembly size={210} showOrbits={true} />
+        <div className="flex justify-center items-center mb-6 sm:mb-7">
+          <AuraLogoAssembly size={170} showOrbits={true} />
         </div>
 
-        {/* Giant Dynamic Headline with Letter-by-Letter Typing Animation */}
-        <div className="max-w-6xl mx-auto w-full">
-          <h1 className="font-semibold tracking-tight leading-[0.96]">
-            <span className="block text-[3.25rem] sm:text-7xl md:text-8xl lg:text-[6.2rem] xl:text-[7rem] font-urbanist font-semibold tracking-tight">
+        {/* Dynamic Headline with Letter-by-Letter Typing Animation (Balanced Size) */}
+        <div className="max-w-4xl sm:max-w-5xl mx-auto w-full">
+          <h1 className="font-semibold tracking-tight leading-[1.04]">
+            <span className="block text-3xl sm:text-5xl md:text-6xl lg:text-[3.85rem] xl:text-[4.35rem] font-urbanist font-semibold tracking-tight">
               <TypeReveal text="Seu" delay={120} interval={35} />{' '}
               <span
-                className="inline-flex align-middle items-center justify-center px-4 sm:px-6 h-10 sm:h-14 lg:h-16 rounded-full mx-1 sm:mx-2 overflow-hidden relative -translate-y-1 shadow-lg shadow-[#ff5a3d]/25 animate-pop-in"
+                className="inline-flex align-middle items-center justify-center px-3.5 sm:px-4.5 h-8 sm:h-11 lg:h-12 rounded-full mx-1 sm:mx-1.5 overflow-hidden relative -translate-y-0.5 shadow-lg shadow-[#ff5a3d]/25 animate-pop-in"
                 style={{ background: 'linear-gradient(135deg, #ff5a3d, #c22f16)' }}
               >
-                <span className="text-white text-xs sm:text-sm lg:text-base font-semibold tracking-wider font-mono">
+                <span className="text-white text-xs sm:text-sm font-semibold tracking-wider font-mono">
                   LJR.ASSESSORIA
                 </span>
               </span>{' '}
@@ -67,14 +67,14 @@ export function AuraHero() {
               </span>
             </span>
 
-            <span className="block text-[3.25rem] sm:text-7xl md:text-8xl lg:text-[6.2rem] xl:text-[7rem] mt-2 font-urbanist font-semibold tracking-tight">
+            <span className="block text-3xl sm:text-5xl md:text-6xl lg:text-[3.85rem] xl:text-[4.35rem] mt-1.5 font-urbanist font-semibold tracking-tight">
               <span className="text-[#9a9a9a] font-urbanist font-semibold tracking-tight">
                 <TypeReveal text="com" delay={1150} interval={30} />
               </span>{' '}
               <TypeReveal text="Escolha Consciente" delay={1280} interval={28} />
             </span>
 
-            <span className="block text-[3.25rem] sm:text-7xl md:text-8xl lg:text-[6.2rem] xl:text-[7rem] mt-2 font-urbanist font-semibold tracking-tight">
+            <span className="block text-3xl sm:text-5xl md:text-6xl lg:text-[3.85rem] xl:text-[4.35rem] mt-1.5 font-urbanist font-semibold tracking-tight">
               <span className="text-[#9a9a9a] font-urbanist font-semibold tracking-tight">
                 <TypeReveal text="e" delay={1850} interval={30} />
               </span>{' '}
@@ -82,7 +82,7 @@ export function AuraHero() {
             </span>
           </h1>
 
-          <p className="mt-8 sm:mt-10 text-base sm:text-xl text-[#6f6f6f] max-w-2xl mx-auto leading-relaxed font-sans">
+          <p className="mt-6 sm:mt-8 text-base sm:text-lg text-[#6f6f6f] max-w-xl mx-auto leading-relaxed font-sans">
             <TypeReveal
               text="Orientação especializada para empresas, pessoas e famílias. Da análise técnica de carências e redes ao acompanhamento contínuo após a contratação."
               delay={2450}
@@ -90,10 +90,10 @@ export function AuraHero() {
             />
           </p>
 
-          <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5 animate-fade-in-delayed">
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 animate-fade-in-delayed">
             <a
               href="#contato"
-              className="group bg-[#111111] text-white text-sm sm:text-base font-medium px-8 py-4 rounded-full shadow-xl shadow-black/25 flex items-center gap-2 hover:bg-black transition-all duration-300 hover:scale-105 active:scale-95 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-[#ff5a3d]/40 font-sans"
+              className="group bg-[#111111] text-white text-sm font-medium px-7 py-3.5 rounded-full shadow-xl shadow-black/25 flex items-center gap-2 hover:bg-black transition-all duration-300 hover:scale-105 active:scale-95 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-[#ff5a3d]/40 font-sans"
             >
               <span>Solicitar Atendimento Gratuito</span>
               <svg className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -102,7 +102,7 @@ export function AuraHero() {
             </a>
             <a
               href="#solucoes"
-              className="text-sm sm:text-base font-medium text-[#111] bg-white/70 px-7 py-4 rounded-full hover:bg-white transition-all duration-300 hover:scale-105 active:scale-95 hover:shadow-lg hover:shadow-black/10 font-sans border border-black/5"
+              className="text-sm font-medium text-[#111] bg-white/70 px-6 py-3.5 rounded-full hover:bg-white transition-all duration-300 hover:scale-105 active:scale-95 hover:shadow-lg hover:shadow-black/10 font-sans border border-black/5"
             >
               Conhecer as Soluções
             </a>
