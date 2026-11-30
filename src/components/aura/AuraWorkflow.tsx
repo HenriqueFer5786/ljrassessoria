@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ClipboardList, Headset, ScanSearch, ShieldCheck } from 'lucide-react';
+import { ChevronRight, ClipboardList, Headset, ScanSearch, ShieldCheck } from 'lucide-react';
 import styles from './AuraWorkflow.module.css';
 
 const steps = [
@@ -81,19 +81,14 @@ export function AuraWorkflow() {
           </div>
 
           <div className={styles.stage}>
-            <div className={styles.orbitOuter} />
-            <div className={styles.orbitInner} />
-            <div className={styles.axisHorizontal} />
-            <div className={styles.axisVertical} />
-            <span className={styles.coordinate}>LJR / {stepNumber(active)}</span>
+            <div className={styles.orbit} />
             <div className={styles.iconTile} key={current.title}>
-              <ActiveIcon size={68} strokeWidth={1.25} />
+              <ActiveIcon size={44} strokeWidth={1.5} />
             </div>
           </div>
 
           <div className={styles.visualFooter}>
             <div className={styles.stageText} key={current.label}>
-              <span className={styles.stageLabel}>Etapa {stepNumber(active)}</span>
               <p>{current.label}</p>
             </div>
             <div className={styles.progress}>
@@ -109,7 +104,7 @@ export function AuraWorkflow() {
             const Icon = step.icon;
             const selected = active === index;
             return (
-              <li key={step.title} className={styles.item} data-selected={selected}>
+              <li key={step.title} className={styles.item} data-selected={selected} data-complete={index < active}>
                 <button
                   type="button"
                   className={styles.step}
@@ -117,14 +112,16 @@ export function AuraWorkflow() {
                   onClick={() => setActive(index)}
                 >
                   <span className={styles.stepMarker} aria-hidden="true">
-                    <Icon size={21} strokeWidth={1.7} />
+                    <Icon size={17} strokeWidth={1.8} />
                   </span>
                   <span className={styles.stepBody}>
-                    <span className={styles.stepIndex}>Etapa {stepNumber(index)}</span>
-                    <span className={styles.stepTitle}>{step.title}</span>
+                    <span className={styles.stepHeading}>
+                      <span className={styles.stepIndex}>{stepNumber(index)}</span>
+                      <span className={styles.stepTitle}>{step.title}</span>
+                    </span>
                     <span className={styles.stepDescription}>{step.desc}</span>
                   </span>
-                  <ArrowUpRight className={styles.arrow} size={19} strokeWidth={1.7} aria-hidden="true" />
+                  <ChevronRight className={styles.arrow} size={16} strokeWidth={1.7} aria-hidden="true" />
                 </button>
               </li>
             );
