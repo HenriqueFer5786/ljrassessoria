@@ -11,16 +11,10 @@
 .header h2 { margin: .55rem 0; font-family: var(--font-urbanist), Urbanist, sans-serif; font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.05; }
 .header h2 span { color: #004b38; }
 .header p { color: #505b56; font-size: .95rem; line-height: 1.5; }
-.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; padding: .4rem; border: 1px solid #d6ded8; border-radius: 1rem; background: #f7f8f5; margin-bottom: .75rem; }
-.tab { display: flex; align-items: center; justify-content: center; gap: .65rem; min-width: 0; padding: .9rem .75rem; border-radius: .7rem; color: #36584c; font-weight: 650; font-size: .9rem; transition: color 250ms, background 250ms, box-shadow 250ms; }
-.tab svg { flex: none; }
-.tab[aria-selected='true'] { background: #004b38; color: #fff; box-shadow: 0 4px 12px #004b3820; }
-.tabNumber { margin-left: auto; font-size: .68rem; opacity: .65; font-variant-numeric: tabular-nums; }
-.tab:focus-visible, .cta:focus-visible { outline: 2px solid #ff8b73; outline-offset: 3px; }
+.cta:focus-visible { outline: 2px solid #ff8b73; outline-offset: 3px; }
 .panel { --accent: #80ebbf; --glow: #1d8864; border-radius: 1.5rem; color: #f3faf6; background: #0a2019; overflow: hidden; }
 .panel[data-theme='orange'] { --accent: #ff9d86; --glow: #a94832; background: #241c19; }
-.panel[hidden] { display: none; }
-.panelGrid { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, .82fr); min-width: 0; animation: appear 420ms var(--ease) both; }
+.panelGrid { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, .82fr); min-width: 0; }
 .copy { padding: clamp(1.4rem, 3.5vw, 2.6rem); min-width: 0; }
 .kicker { display: inline-flex; align-items: center; gap: .45rem; font-size: .7rem; font-weight: 650; color: var(--accent); }
 .kicker i { width: .4rem; height: .4rem; border-radius: 50%; background: currentColor; }
@@ -49,17 +43,13 @@
 .visualBottom { display: flex; flex-direction: column; gap: .3rem; }
 .visualBottom span { font-size: .58rem; letter-spacing: .12em; color: #c9d8cf; }
 .visualBottom strong { font-family: var(--font-urbanist), Urbanist, sans-serif; font-size: 1.25rem; font-weight: 700; }
-@media (hover: hover) { .tab:not([aria-selected='true']):hover { background: #e3ebe5; } .cta:hover { filter: brightness(1.08); } .cta:hover svg { transform: translateX(3px); } }
-@keyframes appear { from { opacity: .35; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (hover: hover) { .cta:hover { filter: brightness(1.08); } .cta:hover svg { transform: translateX(3px); } }
 @keyframes tileIn { from { opacity: 0; transform: scale(.8) rotate(-8deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
 @keyframes orbit { to { transform: rotate(360deg); } }
 @keyframes floatIcon { 50% { transform: translateY(-3px); } }
 @media (max-width: 767px) {
   .header { margin-bottom: 1.15rem; }
-  .tabs { gap: .2rem; padding: .25rem; }
-  .tab { padding: .65rem .2rem; font-size: .75rem; flex-direction: column; gap: .3rem; }
-  .tabNumber { display: none; }
-  .panel { border-radius: 1.15rem; }
+        .panel { border-radius: 1.15rem; }
   .panelGrid { grid-template-columns: minmax(0, 1fr); }
   .visual { grid-row: 1; padding: .9rem; margin: .45rem .45rem 0; display: grid; grid-template-columns: minmax(0, 1fr) 7rem; grid-template-areas: 'top top' 'bottom scene'; align-items: center; gap: .5rem; }
   .visualTop { grid-area: top; font-size: .56rem; }
@@ -79,3 +69,19 @@
   .cta { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .section *, .section *::before { animation: none !important; transition: none !important; } }
+
+.stackIntro { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: 0 0 .85rem; color: #526960; font-size: .7rem; font-weight: 650; letter-spacing: .06em; }
+.stackIntro > span:last-child { display: inline-flex; align-items: center; gap: .4rem; }
+.stack { display: grid; gap: 1.15rem; position: relative; isolation: isolate; }
+.stack > .panel { position: relative; min-width: 0; border: 1px solid #ffffff20; box-shadow: 0 14px 32px -24px #08181399; }
+@media (min-width: 768px) and (min-height: 620px), (min-width: 360px) and (max-width: 767px) and (min-height: 740px) {
+  .stack > .panel { position: sticky; top: 5.5rem; }
+  .stack > .panel:nth-child(2) { top: 6rem; }
+  .stack > .panel:nth-child(3) { top: 6.5rem; }
+}
+@media (max-width: 767px) {
+  .stack { gap: .85rem; }
+  .stackIntro { font-size: .65rem; }
+  .stack > .panel { scroll-margin-top: 6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .stack > .panel { position: relative; top: auto; } }
