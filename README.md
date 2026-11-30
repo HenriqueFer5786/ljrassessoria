@@ -14,6 +14,41 @@ npm run check
 
 Acesse http://localhost:3000. Para produção, execute npm run build e npm start.
 
+## Desenvolvimento com Docker
+
+No Docker Desktop, execute uma vez na raiz do projeto:
+
+```bash
+docker compose up -d --build
+docker compose logs -f ljrassessoria
+```
+
+Acesse http://localhost:3000. O Compose padrão usa Next.js em modo de desenvolvimento
+com Fast Refresh e Webpack em polling para detectar alterações também no Windows.
+A pasta do projeto é montada diretamente no container; dependências Linux e cache
+do Next.js ficam em volumes separados.
+
+Com o container em execução, alterações em componentes, estilos e páginas,
+inclusive após `git pull` ou troca de branch, são detectadas automaticamente.
+Não é necessário reconstruir a imagem ou reiniciar o container para alterações
+normais de código. Para mudanças em dependências, execute
+`docker compose exec ljrassessoria npm install --include=dev` e reinicie o serviço
+se necessário. Alterações no Dockerfile ou na configuração do Compose exigem
+`docker compose up -d --build` novamente.
+
+## Produção com Docker
+
+O Dockerfile original permanece dedicado à compilação standalone de produção.
+Use explicitamente o Compose de produção (em vez do ambiente de desenvolvimento):
+
+```bash
+docker compose -f docker-compose.prod.yml up -d --build
+```
+
+Os dois ambientes usam a porta 3000 e o mesmo nome de container, portanto
+não devem ser executados simultaneamente. O ambiente de desenvolvimento é
+exposto somente no localhost.
+
 ## Arquitetura
 
 - src/app: rotas, layouts, metadados, robots e sitemap.
