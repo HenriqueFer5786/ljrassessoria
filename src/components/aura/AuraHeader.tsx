@@ -38,14 +38,14 @@ export function AuraHeader() {
   const isCollapsed = scrolled && !hovered && !scrollingUp;
 
   return (
-    <div className="fixed top-4 inset-x-0 z-50 flex justify-center pointer-events-none px-4">
+    <div className="fixed top-3 sm:top-4 inset-x-0 z-50 flex justify-center pointer-events-none px-4">
       <header
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         className={`pointer-events-auto transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex items-center ${
           isCollapsed
             ? 'w-14 h-14 rounded-full p-2 bg-white/85 backdrop-blur-xl border border-black/10 shadow-2xl shadow-black/15 cursor-pointer justify-center hover:scale-110 active:scale-95'
-            : 'w-full max-w-[1080px] h-16 rounded-full px-3 sm:px-7 py-2 bg-white/80 backdrop-blur-xl border border-black/10 shadow-xl shadow-black/5 justify-between'
+            : 'w-full max-w-[1080px] h-14 sm:h-16 rounded-full px-3 sm:px-7 py-2 bg-white/80 backdrop-blur-xl border border-black/10 shadow-xl shadow-black/5 justify-between'
         }`}
         style={{
           boxShadow: isCollapsed

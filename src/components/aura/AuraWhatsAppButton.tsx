@@ -1,9 +1,29 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 export function AuraWhatsAppButton() {
   const [hovered, setHovered] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
+
+  useEffect(() => {
+    const hero = document.getElementById('ljr-hero');
+    if (!hero) {
+      setPastHero(true);
+      return;
+    }
+    if (typeof IntersectionObserver === 'undefined') {
+      const sync = () => setPastHero(hero.getBoundingClientRect().bottom <= 0);
+      sync();
+      window.addEventListener('scroll', sync, { passive: true });
+      return () => window.removeEventListener('scroll', sync);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      setPastHero(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
+    });
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
 
   const phoneNumber = '5535999999999'; // número comercial LJR
   const defaultMessage = 'Olá, LJR Assessoria! Gostaria de receber uma consultoria sobre planos de saúde.';
@@ -12,7 +32,7 @@ export function AuraWhatsAppButton() {
   return (
     <aside
       aria-label="Atendimento via WhatsApp"
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-3"
+      className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 items-center gap-3 ${pastHero ? 'flex' : 'hidden md:flex'}`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >

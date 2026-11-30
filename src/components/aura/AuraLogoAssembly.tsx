@@ -14,6 +14,7 @@ export function AuraLogoAssembly({
   size = 220,
   showOrbits = true,
 }: AuraLogoAssemblyProps) {
+  const dimension = (multiplier = 1) => `calc(var(--assembly-responsive-size, ${size}px) * ${multiplier})`;
   const [isAssembled, setIsAssembled] = useState(false);
   const [key, setKey] = useState(0); // For triggering replay
 
@@ -63,7 +64,7 @@ export function AuraLogoAssembly({
   return (
     <div
       className={`relative flex items-center justify-center select-none group ${className}`}
-      style={{ width: `${size}px`, height: `${size}px` }}
+      style={{ width: dimension(), height: dimension() }}
       onClick={handleReplay}
       title="Clique para repetir a animação de montagem"
     >
@@ -71,8 +72,8 @@ export function AuraLogoAssembly({
       <div
         className="absolute rounded-full pointer-events-none transition-opacity duration-1000"
         style={{
-          width: `${size * 1.55}px`,
-          height: `${size * 1.55}px`,
+          width: dimension(1.55),
+          height: dimension(1.55),
           background: 'radial-gradient(circle, rgba(13, 170, 130, 0.22) 0%, transparent 68%)',
           filter: 'blur(22px)',
           opacity: isAssembled ? 1 : 0.2,
@@ -86,8 +87,8 @@ export function AuraLogoAssembly({
           <div
             className="absolute rounded-full border border-emerald-500/25 pointer-events-none animate-[spin_35s_linear_infinite]"
             style={{
-              width: `${size * 1.25}px`,
-              height: `${size * 1.25}px`,
+              width: dimension(1.25),
+              height: dimension(1.25),
               borderStyle: 'dashed',
             }}
           />
@@ -96,8 +97,8 @@ export function AuraLogoAssembly({
           <div
             className="absolute rounded-full border border-emerald-600/15 pointer-events-none"
             style={{
-              width: `${size * 1.48}px`,
-              height: `${size * 1.48}px`,
+              width: dimension(1.48),
+              height: dimension(1.48),
             }}
           />
 
@@ -105,8 +106,8 @@ export function AuraLogoAssembly({
           <div
             className="absolute rounded-full border border-emerald-400/20 pointer-events-none animate-[spin_55s_linear_infinite_reverse]"
             style={{
-              width: `${size * 1.7}px`,
-              height: `${size * 1.7}px`,
+              width: dimension(1.7),
+              height: dimension(1.7),
               borderStyle: 'dotted',
             }}
           />
@@ -116,7 +117,7 @@ export function AuraLogoAssembly({
       {/* 4 Assembly Pieces Container */}
       <div
         className="relative w-full h-full filter drop-shadow-[0_15px_22px_rgba(0,0,0,0.18)] group-hover:scale-105 transition-transform duration-500 cursor-pointer"
-        style={{ width: `${size}px`, height: `${size}px` }}
+        style={{ width: dimension(), height: dimension() }}
       >
         {pieces.map((piece, index) => {
           const assembled = isAssembled;
