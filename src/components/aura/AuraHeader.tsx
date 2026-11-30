@@ -45,7 +45,7 @@ export function AuraHeader() {
         className={`pointer-events-auto transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex items-center ${
           isCollapsed
             ? 'w-14 h-14 rounded-full p-2 bg-white/85 backdrop-blur-xl border border-black/10 shadow-2xl shadow-black/15 cursor-pointer justify-center hover:scale-110 active:scale-95'
-            : 'w-full max-w-[1080px] h-16 rounded-full px-5 sm:px-7 py-2 bg-white/80 backdrop-blur-xl border border-black/10 shadow-xl shadow-black/5 justify-between'
+            : 'w-full max-w-[1080px] h-16 rounded-full px-3 sm:px-7 py-2 bg-white/80 backdrop-blur-xl border border-black/10 shadow-xl shadow-black/5 justify-between'
         }`}
         style={{
           boxShadow: isCollapsed
@@ -74,7 +74,7 @@ export function AuraHeader() {
           <>
             {/* Logo: Official Horizontal Brandmark */}
             <a href="#top" className="flex items-center gap-2 group shrink-0">
-              <div className="relative h-9 w-32 sm:w-36 transition-transform duration-300 group-hover:scale-105">
+              <div className="relative h-9 w-28 sm:w-36 transition-transform duration-300 group-hover:scale-105">
                 <Image
                   src="/images/brand/logo-horizontal.png"
                   alt="LJR Assessoria"
@@ -86,7 +86,7 @@ export function AuraHeader() {
             </a>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#444] font-sans">
+            <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#444] font-sans">
               <a href="#solucoes" className="hover:text-[#004b38] transition-colors">Soluções</a>
               <a href="#diferenciais" className="hover:text-[#004b38] transition-colors">Diferenciais</a>
               <a href="#processo" className="hover:text-[#004b38] transition-colors">Como Funciona</a>
@@ -97,7 +97,7 @@ export function AuraHeader() {
             {/* Right Action Button */}
             <a
               href="#contato"
-              className="bg-[#111111] hover:bg-black text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full shadow-md shadow-black/20 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2 shrink-0 font-sans"
+              className="bg-[#111111] hover:bg-black text-white text-xs sm:text-sm font-medium px-3 sm:px-5 py-2.5 rounded-full shadow-md shadow-black/20 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2 shrink-0 font-sans"
             >
               <span>Fale com a LJR</span>
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

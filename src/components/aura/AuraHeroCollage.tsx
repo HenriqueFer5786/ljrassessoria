@@ -3,8 +3,8 @@ import Image from 'next/image';
 
 export function AuraHeroCollage() {
   return (
-    <section className="max-w-[1240px] mx-auto px-6">
-      <div className="relative rounded-[24px] sm:rounded-[32px] overflow-hidden shadow-2xl shadow-black/35 border border-black/5 bg-[#0e271f] transition-transform duration-500 hover:scale-[1.01]">
+    <section className="w-full max-w-[1240px] mx-auto px-4 sm:px-6">
+      <div className="relative w-full rounded-[20px] sm:rounded-[32px] overflow-hidden shadow-2xl shadow-black/35 border border-black/5 bg-[#0e271f] transition-transform duration-500 sm:hover:scale-[1.01]">
         <div className="relative w-full aspect-[1024/571]">
           <Image
             src="/images/hero-banner.jpg"

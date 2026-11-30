@@ -12,13 +12,13 @@ export function AuraWhatsAppButton() {
   return (
     <aside
       aria-label="Atendimento via WhatsApp"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-3"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-3"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
       {/* Floating Tooltip / Pill Badge */}
       <div
-        className={`bg-white/95 backdrop-blur-md text-[#111] text-xs sm:text-sm font-sans font-semibold px-4 py-2 rounded-full shadow-2xl border border-black/5 flex items-center gap-2 transition-all duration-300 ${
+        className={`hidden sm:flex bg-white/95 backdrop-blur-md text-[#111] text-xs sm:text-sm font-sans font-semibold px-4 py-2 rounded-full shadow-2xl border border-black/5 items-center gap-2 transition-all duration-300 ${
           hovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-2 pointer-events-none'
         }`}
       >

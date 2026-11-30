@@ -1,5 +1,4 @@
 import { pageMetadata } from '@/lib/seo';
-import { site } from '@/config/site';
 import { AuraHeader } from '@/components/aura/AuraHeader';
 import { AuraHero } from '@/components/aura/AuraHero';
 import { AuraHeroCollage } from '@/components/aura/AuraHeroCollage';
@@ -25,7 +24,7 @@ export const metadata = pageMetadata(
 
 export default function HomePage() {
   return (
-    <div id="top" className="min-h-screen bg-[#ececea] text-[#111111] font-sans antialiased relative">
+    <div id="top" className="w-full min-w-0 min-h-screen bg-[#ececea] text-[#111111] font-sans antialiased relative">
       {/* Liquid Glass Floating Header */}
       <AuraHeader />
 

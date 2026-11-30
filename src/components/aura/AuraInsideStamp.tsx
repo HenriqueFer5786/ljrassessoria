@@ -27,9 +27,9 @@ export function AuraInsideStamp() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="max-w-[1240px] mx-auto px-6 py-12">
+    <section ref={sectionRef} className="w-full max-w-[1240px] mx-auto px-4 sm:px-6 py-10 sm:py-12">
       <div
-        className={`rounded-[32px] p-8 sm:p-14 text-white relative overflow-hidden shadow-2xl transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`rounded-[32px] p-5 sm:p-14 text-white relative overflow-hidden shadow-2xl transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
         }`}
         style={{

@@ -9,8 +9,8 @@ export function AuraHero() {
   return (
     <>
       {/* Top Status Badge */}
-      <div className="relative z-30 flex justify-center -mb-4 mt-24 sm:mt-28 px-4">
-        <div className="bg-[#0a0a0a] text-white text-xs font-medium pl-2.5 pr-4 py-1.5 rounded-full flex items-center gap-2.5 shadow-xl shadow-black/20 font-sans border border-white/10 animate-fade-in">
+      <div className="relative z-30 flex justify-center -mb-2 sm:-mb-4 mt-24 sm:mt-28 px-4">
+        <div className="bg-[#0a0a0a] text-white text-[10px] sm:text-xs font-medium min-w-0 pl-2.5 pr-4 py-1.5 rounded-full flex items-center gap-2.5 shadow-xl shadow-black/20 font-sans border border-white/10 animate-fade-in">
           <div className="relative w-5 h-5 shrink-0">
             <Image
               src="/images/brand/monograma-color.png"
@@ -19,15 +19,15 @@ export function AuraHero() {
               className="object-contain"
             />
           </div>
-          <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)] animate-pulse"></span>
+          <span className="w-2 h-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)] animate-pulse"></span>
           <span>Assessoria Especializada em Saúde Suplementar • Alfenas e Região</span>
         </div>
       </div>
 
       {/* Hero Content Section */}
-      <section className="relative max-w-[1320px] mx-auto px-4 sm:px-6 pt-10 sm:pt-12 pb-12 flex flex-col items-center justify-center text-center">
+      <section className="relative w-full max-w-[1320px] mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-8 sm:pb-12 flex flex-col items-center justify-center text-center">
         {/* Social Trust Bar with Brand Monogram */}
-        <div className="flex items-center justify-center gap-3 mb-5 sm:mb-6 animate-fade-in">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 mb-5 sm:mb-6 animate-fade-in">
           <div className="flex -space-x-1.5 items-center">
             <div className="w-8 h-8 rounded-full border-2 border-[#ececea] bg-white p-1 shadow-sm relative">
               <Image src="/images/brand/monograma-color.png" alt="LJR" fill className="object-contain p-0.5" />
@@ -45,8 +45,8 @@ export function AuraHero() {
         </div>
 
         {/* Centralized Animated Monogram Assembly (Slide 05 - Brand Experience) */}
-        <div className="flex justify-center items-center mb-6 sm:mb-7">
-          <AuraLogoAssembly size={170} showOrbits={true} />
+        <div className="flex w-full justify-center items-center mb-6 sm:mb-7">
+          <AuraLogoAssembly size={150} showOrbits={true} />
         </div>
 
         {/* Dynamic Headline with Letter-by-Letter Typing Animation (Balanced Size) */}
@@ -90,10 +90,10 @@ export function AuraHero() {
             />
           </p>
 
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 animate-fade-in-delayed">
+          <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 animate-fade-in-delayed">
             <a
               href="#contato"
-              className="group bg-[#111111] text-white text-sm font-medium px-7 py-3.5 rounded-full shadow-xl shadow-black/25 flex items-center gap-2 hover:bg-black transition-all duration-300 hover:scale-105 active:scale-95 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-[#ff5a3d]/40 font-sans"
+              className="group justify-center bg-[#111111] text-white text-sm font-medium px-7 py-3.5 rounded-full shadow-xl shadow-black/25 flex items-center gap-2 hover:bg-black transition-all duration-300 hover:scale-105 active:scale-95 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-[#ff5a3d]/40 font-sans"
             >
               <span>Solicitar Atendimento Gratuito</span>
               <svg className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">

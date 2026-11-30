@@ -37,10 +37,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR" className={`${urbanist.variable} ${caveat.variable} ${inter.variable} scroll-smooth`}>
-      <body className="bg-[#ececea] text-[#111111] antialiased overflow-x-hidden selection:bg-[#ff5a3d] selection:text-white">
+      <body className="bg-[#ececea] text-[#111111] antialiased selection:bg-[#ff5a3d] selection:text-white">
         <a className="skip-link" href="#main-content">Ir para o conteúdo</a>
         <JsonLd data={organizationSchema()} />
-        <main id="main-content">{children}</main>
+        <main id="main-content" className="w-full min-w-0">{children}</main>
       </body>
     </html>
   );

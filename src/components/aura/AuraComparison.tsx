@@ -69,7 +69,7 @@ export function AuraComparison() {
   return (
     <section ref={sectionRef} id="diferenciais" className="max-w-[1040px] mx-auto px-4 sm:px-6 py-14 sm:py-20 relative">
       {/* Subtle blur background light */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[350px] bg-emerald-500/5 rounded-full blur-[100px] pointer-events-none -z-10" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[500px] h-[350px] bg-emerald-500/5 rounded-full blur-[100px] pointer-events-none -z-10" />
 
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">

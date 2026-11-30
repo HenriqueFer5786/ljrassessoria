@@ -59,7 +59,7 @@ export function AuraStackingCards() {
   ];
 
   return (
-    <section ref={sectionRef} id="solucoes" className="max-w-[1240px] mx-auto px-6 py-20">
+    <section ref={sectionRef} id="solucoes" className="w-full max-w-[1240px] mx-auto px-4 sm:px-6 py-12 sm:py-20">
       <div className="text-center max-w-2xl mx-auto mb-16">
         <span
           className={`font-caveat text-2xl text-[#ff5a3d] block mb-2 transition-all duration-700 ${
@@ -91,7 +91,7 @@ export function AuraStackingCards() {
         {cards.map((c, i) => (
           <div
             key={i}
-            className={`sticky top-24 rounded-[32px] p-8 sm:p-12 text-white shadow-2xl bg-gradient-to-br ${c.bgGradient} border border-white/10 transition-all duration-700 hover:scale-[1.01]`}
+            className={`sticky top-24 rounded-[32px] p-5 sm:p-12 text-white shadow-2xl bg-gradient-to-br ${c.bgGradient} border border-white/10 transition-all duration-700 hover:scale-[1.01]`}
             style={{
               zIndex: 10 + i,
             }}

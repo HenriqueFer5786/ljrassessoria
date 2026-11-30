@@ -151,9 +151,9 @@ export function AuraLeadForm() {
   };
 
   return (
-    <section ref={sectionRef} id="contato" className="max-w-[1240px] mx-auto px-6 py-20">
+    <section ref={sectionRef} id="contato" className="w-full max-w-[1240px] mx-auto px-4 sm:px-6 py-12 sm:py-20">
       <div
-        className={`rounded-[36px] p-8 sm:p-16 text-white relative overflow-hidden shadow-2xl transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`rounded-[36px] p-4 sm:p-16 text-white relative overflow-hidden shadow-2xl transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-10 scale-[0.98]'
         }`}
         style={{
@@ -204,7 +204,7 @@ export function AuraLeadForm() {
 
           <form
             onSubmit={handleSubmit}
-            className={`bg-white/5 border border-white/10 backdrop-blur-md rounded-3xl p-6 sm:p-8 text-left max-w-xl mx-auto space-y-5 shadow-xl transition-all duration-700 delay-300 ${
+            className={`bg-white/5 border border-white/10 backdrop-blur-md rounded-3xl p-4 sm:p-8 text-left max-w-xl mx-auto space-y-5 shadow-xl transition-all duration-700 delay-300 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
             }`}
           >

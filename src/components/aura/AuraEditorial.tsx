@@ -29,7 +29,7 @@ export function AuraEditorial() {
     <section
       ref={sectionRef}
       id="diferenciais"
-      className="max-w-[1240px] mx-auto px-6 py-20 relative overflow-hidden"
+      className="w-full max-w-[1240px] mx-auto px-4 sm:px-6 py-12 sm:py-20 relative overflow-hidden"
     >
       <div className="max-w-4xl mx-auto">
         {/* Editorial cursive label */}
