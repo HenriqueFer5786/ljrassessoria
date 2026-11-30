@@ -191,7 +191,7 @@ export function AuraWorkflow() {
                   onClick={() => setSelection(previous => ({ index, cycle: previous.cycle + 1 }))}
                 >
                   <span className={styles.stepMarker} aria-hidden="true">
-                    <Icon size={17} strokeWidth={1.7} />
+                    <Icon size={20} strokeWidth={1.8} />
                   </span>
                   <span className={styles.stepBody}>
                     <span className={styles.stepHeading}>

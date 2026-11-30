@@ -77,7 +77,16 @@
   border-radius: 1.25rem;
   padding: 1.25rem;
   color: #f4fff9;
-  background: radial-gradient(ellipse at 52% 45%, #145c48, transparent 68%), linear-gradient(145deg, #0a2b23, #071c16);
+  background:
+    radial-gradient(ellipse at 25% 0%, #287b6160, transparent 50%),
+    radial-gradient(ellipse at 52% 42%, #216e56, transparent 66%),
+    linear-gradient(150deg, #10392e 0%, #0a2b23 46%, #051611 100%);
+  box-shadow:
+    0 32px 42px -21px #071e1670,
+    0 16px 22px -12px #071e1655,
+    0 3px 7px #071e1626,
+    inset 0 1px 0 #b4ffe22e,
+    inset 0 -16px 36px #020e0a45;
 }
 
 .visualHeader {
@@ -123,14 +132,15 @@
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 8rem;
+  min-height: 12rem;
   flex: 1;
   margin: .75rem 0;
 }
 
 .orbit {
   position: absolute;
-  width: 8rem;
+  width: 12rem;
+  max-width: 100%;
   aspect-ratio: 1;
   border: 1px solid #a6efd225;
   border-radius: 50%;
@@ -151,19 +161,24 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 5.6rem;
+  width: 8rem;
   aspect-ratio: 1;
-  border: 1px solid #d9fff33d;
-  border-radius: 1rem;
+  border: 1px solid #d9fff35c;
+  border-radius: 1.5rem;
   color: #e4fff4;
-  background: linear-gradient(145deg, #c4fce326, #70d9b309);
-  box-shadow: inset 0 1px 0 #ffffff20, 0 8px 24px #041c1633;
+  background: linear-gradient(145deg, #baf7dc38, #70d9b30a 70%);
+  box-shadow:
+    0 20px 32px -10px #000e0aa6,
+    0 5px 10px #031a1466,
+    inset 0 1px 1px #ffffff40,
+    inset 0 -6px 14px #001b1633;
   animation: iconIn 420ms var(--ease) both;
 }
 
 .iconTile svg {
-  width: 4.3rem;
-  height: 4.3rem;
+  width: 6.4rem;
+  height: 6.4rem;
+  filter: drop-shadow(0 3px 4px #001c1666);
 }
 
 .stageText { animation: reveal 350ms var(--ease) both; }
@@ -215,7 +230,7 @@
   --marker-left: .825rem;
   --rail-x: calc(var(--marker-left) + var(--marker-size) / 2);
   --marker-top: .85rem;
-  --marker-size: 1.85rem;
+  --marker-size: 2.2rem;
   display: grid;
   align-content: center;
   min-width: 0;
@@ -282,13 +297,15 @@
   border-radius: 50%;
   background: #f7f8f5;
   color: #315e4d;
-  transition: color 300ms, background 300ms, border-color 300ms;
+  box-shadow: 0 3px 6px #09271e12, inset 0 1px 0 #fff;
+  transition: color 300ms, background 300ms, border-color 300ms, box-shadow 300ms;
 }
 
 .item[data-selected='true'] .stepMarker {
   background: var(--forest);
   border-color: var(--forest);
   color: #fff;
+  box-shadow: 0 5px 12px #004b3838, inset 0 1px 0 #ffffff25;
 }
 
 .item[data-complete='true']:not([data-selected='true']) .stepMarker {
@@ -364,13 +381,13 @@
   }
   .visualHeader { grid-area: head; }
   .visualFooter { grid-area: foot; min-width: 0; }
-  .stage { grid-area: icon; margin: 0; min-height: 4.5rem; }
-  .orbit { width: 4.5rem; }
-  .iconTile { width: 3.6rem; border-radius: .85rem; }
-  .iconTile svg { width: 2.6rem; height: 2.6rem; }
+  .stage { grid-area: icon; margin: 0; min-height: 6rem; }
+  .orbit { width: 6rem; }
+  .iconTile { width: 4.6rem; border-radius: 1rem; }
+  .iconTile svg { width: 3.7rem; height: 3.7rem; }
   .stageText p { font-size: 1.15rem; }
   .progress { margin-top: .65rem; }
-  .timeline { --marker-left: .575rem; --marker-top: .75rem; --marker-size: 1.75rem; padding: .25rem; border-radius: 1rem; }
+  .timeline { --marker-left: .575rem; --marker-top: .75rem; --marker-size: 2rem; padding: .25rem; border-radius: 1rem; }
   .step { padding: var(--marker-top) var(--marker-left); gap: .6rem; }
   .stepTitle { font-size: 1rem; }
   .stepDescription { font-size: .8rem; }
@@ -385,7 +402,8 @@
 
 .innerOrbit {
   position: absolute;
-  width: 6.6rem;
+  width: 10rem;
+  max-width: 90%;
   aspect-ratio: 1;
   border: 1px dashed #a6efd233;
   border-radius: 50%;
@@ -419,8 +437,8 @@
 @keyframes markerIn { from { transform: scale(.7); opacity: .4; } to { transform: scale(1); opacity: 1; } }
 @media (max-width: 767px) {
   .section { padding-block: 2.5rem; }
-  .visual { grid-template-columns: minmax(0, 1fr) 5rem; gap: .6rem; }
-  .innerOrbit { width: 3.9rem; }
+  .visual { grid-template-columns: minmax(0, 1fr) 6rem; gap: .6rem; box-shadow: 0 18px 27px -15px #071e1670, 0 5px 12px -5px #071e1638, inset 0 1px 0 #b4ffe22e; }
+  .innerOrbit { width: 5rem; }
   .stageText { min-height: 2.5rem; display: flex; align-items: center; }
   .stepTitle { font-size: 1rem; overflow-wrap: anywhere; }
   .stepDescription { font-size: .82rem; line-height: 1.5; }
@@ -428,8 +446,13 @@
 }
 @media (max-width: 359px) {
   .section { padding-inline: .75rem; }
-  .visual { grid-template-columns: minmax(0, 1fr) 4.5rem; padding: .8rem; }
-  .timeline { --marker-size: 1.6rem; --marker-left: .45rem; }
+  .visual { grid-template-columns: minmax(0, 1fr) 5rem; padding: .8rem; }
+  .stage { min-height: 5rem; }
+  .orbit { width: 5rem; }
+  .innerOrbit { width: 4.4rem; }
+  .iconTile { width: 4rem; }
+  .iconTile svg { width: 3.2rem; height: 3.2rem; }
+  .timeline { --marker-size: 1.85rem; --marker-left: .45rem; }
   .step { gap: .5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
