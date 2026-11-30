@@ -252,10 +252,10 @@ export function AuraLeadForm() {
 
             <button
               type="submit"
-              className="w-full mt-6 bg-[#ff5a3d] hover:bg-[#e04a2f] text-white font-sans font-bold py-4 rounded-xl shadow-xl shadow-[#ff5a3d]/30 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 text-base group"
+              className="w-full mt-6 bg-[#ff5a3d] hover:bg-[#e04a2f] text-white font-sans font-semibold px-3 sm:px-5 py-3 sm:py-4 min-h-[48px] rounded-xl shadow-xl shadow-[#ff5a3d]/30 transition-all duration-300 sm:hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 text-sm sm:text-base leading-tight text-center group"
             >
-              <span>Iniciar Atendimento via WhatsApp</span>
-              <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <span className="min-w-0">Falar pelo WhatsApp</span>
+              <svg className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </button>
