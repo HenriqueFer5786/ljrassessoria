@@ -9,9 +9,6 @@
 .card {
   --light-x: 76%;
   --light-y: 30%;
-  --tilt-x: 0deg;
-  --tilt-y: 0deg;
-  --shadow-x: 0px;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -98,130 +95,53 @@
   place-items: center;
   min-height: 18.5rem;
   isolation: isolate;
-  padding-bottom: 1.2rem;
 }
 
-.halo {
+.watermark {
   position: absolute;
-  width: min(100%, 24rem);
+  inset: auto 0 -1rem auto;
+  width: min(100%, 22rem);
   aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, #35aa7860, #1b624425 38%, transparent 69%);
-  filter: blur(10px);
+  opacity: .045;
   pointer-events: none;
+  z-index: -1;
 }
 
-.outerRing, .innerRing, .orbit {
-  position: absolute;
-  width: min(94%, 17.5rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.outerRing {
-  border: 1px solid #b2f4d02b;
-  box-shadow: 0 0 30px #8bd9a60a, inset 0 0 25px #a6f2cd0a;
-}
-
-.innerRing { width: min(78%, 14.25rem); border: 1px dashed #b2f4d037; }
-.orbit { animation: orbitSpin 24s linear infinite; }
-.orbit::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: -3px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #a9ffe0;
-  box-shadow: 0 0 14px #81ffba;
-}
-
-.groundShadow {
-  position: absolute;
-  left: 50%;
-  bottom: 2.1rem;
-  width: min(58%, 10rem);
-  height: 1.4rem;
-  border-radius: 50%;
-  background: #000a07;
-  filter: blur(13px);
-  opacity: .8;
-  transform: translateX(calc(-50% + var(--shadow-x)));
-  transition: transform 500ms var(--ease);
-}
-
-.perspective { position: relative; width: min(64%, 12.5rem); perspective: 850px; }
-.floating { animation: float 5.5s ease-in-out infinite; }
-
-.glass {
+.stamp {
   position: relative;
-  isolation: isolate;
+  width: min(100%, 14rem);
+  aspect-ratio: 1;
   display: grid;
   place-items: center;
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: 26%;
-  border: 1px solid #dcffe466;
-  overflow: hidden;
-  background: linear-gradient(145deg, #caffdf24 0%, #81d7ab14 40%, #1b61472b 75%, #a7f3d229 100%);
-  box-shadow: 0 22px 35px #000b0777, 0 5px 12px #000b0745, inset 0 1px 1px #f5fff680, inset 0 -2px 4px #84cca633;
-  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotateZ(-7deg);
   transition: transform 500ms var(--ease);
+}
+
+.stampRing {
+  width: 100%;
+  height: 100%;
+  color: #34d399;
+  animation: orbitSpin 18s linear infinite;
+}
+
+.stampCenter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
 }
 
 .monogram {
-  width: 67%;
-  aspect-ratio: 1;
   position: relative;
-  transform: rotateZ(7deg);
-  filter: drop-shadow(0 7px 3px #001a12aa) drop-shadow(0 0 18px #8bffd544);
+  width: 6rem;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 4px 12px #0008);
 }
 
-.logo { object-fit: contain; opacity: .94; }
+.logo { object-fit: contain; }
 
-.logoSurface {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #fff 5%, #c4fbe1 35%, #74c4a4 54%, #f0fff7 74%, #8dd8b5);
-  mask: url('/images/brand/monograma-white.png') center / contain no-repeat;
-  opacity: .92;
+@media (hover: hover) and (pointer: fine) {
+  .stamp:hover { transform: scale(1.05); }
 }
-
-.logoSurface::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(112deg, transparent 30%, #fff 48%, transparent 65%);
-  background-size: 240% 100%;
-  animation: lightSweep 7s ease-in-out infinite;
-}
-
-.reflection {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(112deg, transparent 40%, #effff52b 48%, transparent 58%);
-  background-size: 240% 100%;
-  animation: lightSweep 7s ease-in-out infinite;
-}
-
-.signature {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  gap: .4rem;
-  color: #91b6a5;
-  font-size: .54rem;
-  font-weight: 600;
-  letter-spacing: .11em;
-  white-space: nowrap;
-}
-
-.signature span { width: 1rem; height: 1px; background: #80d7ac66; }
 
 .commitments {
   display: grid;
@@ -274,9 +194,7 @@
   .commitment:hover .featureIcon { background: #b3f6cf22; transform: translateY(-3px); box-shadow: 0 6px 18px #0007; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes orbitSpin { to { transform: rotate(360deg); } }
-@keyframes lightSweep { 0%, 15% { background-position: 100% 0; } 45%, 100% { background-position: 0% 0; } }
 
 @media (max-width: 767px) {
   .section { padding-block: 2.5rem; }
@@ -284,13 +202,10 @@
   .layout { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
   .title { font-size: clamp(1.85rem, 7vw, 2.5rem); margin: .7rem 0 .85rem; }
   .description { font-size: .88rem; }
-  .visual { min-height: 11.75rem; padding-bottom: .7rem; }
-  .halo { width: 14rem; }
-  .outerRing, .orbit { width: min(85%, 10.4rem); }
-  .innerRing { width: min(72%, 8.7rem); }
-  .perspective { width: 7.1rem; }
-  .groundShadow { bottom: 1.25rem; width: 6rem; height: .8rem; filter: blur(8px); }
-  .signature { font-size: .46rem; }
+  .visual { min-height: 12rem; }
+  .watermark { width: min(88%, 14rem); inset: auto 0 -.5rem auto; }
+  .stamp { width: min(100%, 12rem); }
+  .monogram { width: 5rem; }
   .commitments { grid-template-columns: minmax(0, 1fr); margin-top: .9rem; padding-top: .35rem; }
   .commitment, .commitment:first-child, .commitment:last-child { padding: .65rem 0; }
   .commitment + .commitment { border-left: 0; border-top: 1px solid #b7ebd31c; }
@@ -299,9 +214,7 @@
 }
 @media (max-width: 359px) {
   .card { padding: 1.1rem; }
-  .signature { letter-spacing: .06em; }
 }
 @media (prefers-reduced-motion: reduce) {
   .section *, .section *::before, .section *::after { animation: none !important; transition: none !important; }
-  .glass { transform: rotateZ(-7deg); }
 }

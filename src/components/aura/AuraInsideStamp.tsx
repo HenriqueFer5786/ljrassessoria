@@ -36,14 +36,11 @@ export function AuraInsideStamp() {
     const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
     card.style.setProperty('--light-x', `${x * 100}%`);
     card.style.setProperty('--light-y', `${y * 100}%`);
-    card.style.setProperty('--tilt-x', `${(0.5 - y) * 15}deg`);
-    card.style.setProperty('--tilt-y', `${(x - 0.5) * 19}deg`);
-    card.style.setProperty('--shadow-x', `${(0.5 - x) * 18}px`);
   }
 
   function resetPointer(event: PointerEvent<HTMLDivElement>) {
     const card = event.currentTarget;
-    ['--light-x', '--light-y', '--tilt-x', '--tilt-y', '--shadow-x'].forEach(property => card.style.removeProperty(property));
+    ['--light-x', '--light-y'].forEach(property => card.style.removeProperty(property));
   }
 
   return (
@@ -64,23 +61,26 @@ export function AuraInsideStamp() {
           </div>
 
           <div className={styles.visual} aria-hidden="true">
-            <div className={styles.halo} />
-            <div className={styles.outerRing} />
-            <div className={styles.innerRing} />
-            <div className={styles.orbit} />
-            <div className={styles.groundShadow} />
-            <div className={styles.perspective}>
-              <div className={styles.floating}>
-                <div className={styles.glass}>
-                  <div className={styles.monogram}>
-                    <Image src="/images/brand/monograma-white.png" alt="" fill sizes="(max-width: 767px) 100px, 170px" className={styles.logo} />
-                    <span className={styles.logoSurface} />
-                  </div>
-                  <span className={styles.reflection} />
+            <div className={styles.watermark}>
+              <Image src="/images/brand/monograma-white.png" alt="" fill sizes="(max-width: 767px) 220px, 350px" className={styles.logo} />
+            </div>
+            <div className={styles.stamp}>
+              <svg className={styles.stampRing} viewBox="0 0 200 200" fill="currentColor">
+                <defs>
+                  <path id="ljr-commitment-circle" d="M 100, 100 m -80, 0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0" />
+                </defs>
+                <text fontSize="9.5" fontWeight="bold" letterSpacing="1.8" fill="currentColor">
+                  <textPath href="#ljr-commitment-circle" startOffset="0%">
+                    ★ LJR ASSESSORIA EM SAÚDE ★ CONSULTORIA INDEPENDENTE ★
+                  </textPath>
+                </text>
+              </svg>
+              <div className={styles.stampCenter}>
+                <div className={styles.monogram}>
+                  <Image src="/images/brand/monograma-white.png" alt="" fill sizes="(max-width: 767px) 80px, 96px" className={styles.logo} />
                 </div>
               </div>
             </div>
-            <div className={styles.signature}><span /> LJR / INDEPENDÊNCIA E CUIDADO</div>
           </div>
         </div>
 
