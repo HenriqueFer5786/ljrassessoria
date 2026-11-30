@@ -11,7 +11,7 @@ export function pageMetadata(title: string, description: string, path: string, i
   const image = site.socialImage && absoluteUrl(site.socialImage);
   const indexable = site.indexable && index;
   return {
-    title: { absolute: fullTitle },
+    title: { absolute: site.name },
     description,
     robots: { index: indexable, follow: indexable },
     ...(url ? { alternates: { canonical: url } } : {}),
