@@ -1,0 +1,184 @@
+.section {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 3vw, 1.5rem);
+  scroll-margin-top: 6rem;
+  --forest: #004b38;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+  grid-template-areas: 'header accordion' 'support accordion';
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.header { grid-area: header; min-width: 0; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--forest);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.eyebrow i { width: .4rem; height: .4rem; border-radius: 50%; background: #ff5a3d; }
+.title {
+  margin: .7rem 0 .8rem;
+  color: #111;
+  font-family: var(--font-urbanist), Urbanist, system-ui, sans-serif;
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.title span { color: var(--forest); }
+.intro { color: #505b56; font-size: .9rem; line-height: 1.6; max-width: 35ch; }
+
+.accordion {
+  grid-area: accordion;
+  min-width: 0;
+  border: 1px solid #d9e1db;
+  background: #fafbf9;
+  border-radius: 1.15rem;
+  padding: .35rem;
+  box-shadow: 0 16px 30px -23px #092b2145, 0 3px 9px -6px #092b2126;
+}
+.item {
+  position: relative;
+  min-width: 0;
+  border-radius: .85rem;
+  background: transparent;
+  transition: background 300ms var(--ease);
+}
+.item + .item { margin-top: 1px; }
+.item + .item::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: .85rem;
+  right: .85rem;
+  height: 1px;
+  background: #e1e7e1;
+  pointer-events: none;
+}
+.item[data-open='true'] { background: #e5eee7; }
+.item[data-open='true']::before, .item[data-open='true'] + .item::before { opacity: 0; }
+.question { margin: 0; }
+.trigger {
+  display: grid;
+  grid-template-columns: 1.55rem minmax(0, 1fr) 1.7rem;
+  align-items: center;
+  gap: .55rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 3.45rem;
+  padding: .8rem .85rem;
+  text-align: left;
+  color: #172820;
+  border-radius: .85rem;
+  cursor: pointer;
+  transition: color 250ms;
+}
+.trigger:focus-visible { outline: 2px solid #08745a; outline-offset: -2px; }
+.number { color: #5c776a; font-size: .68rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.questionText { font-family: var(--font-urbanist), Urbanist, system-ui, sans-serif; font-size: 1rem; font-weight: 750; line-height: 1.25; overflow-wrap: anywhere; }
+.toggleIcon {
+  position: relative;
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 1px solid #d7e2da;
+  border-radius: 50%;
+  color: #315e4d;
+  background: #f5f8f4;
+  transition: background 250ms, color 250ms, border-color 250ms;
+}
+.toggleIcon i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: .65rem;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  transition: transform 300ms var(--ease), opacity 200ms;
+}
+.toggleIcon i:last-child { transform: translate(-50%, -50%) rotate(90deg); }
+.item[data-open='true'] .toggleIcon { background: var(--forest); color: #fff; border-color: var(--forest); }
+.item[data-open='true'] .toggleIcon i:last-child { transform: translate(-50%, -50%) rotate(0); opacity: 0; }
+
+.answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 360ms var(--ease), opacity 240ms, visibility 360ms;
+}
+.item[data-open='true'] .answer { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+.answerInner { min-height: 0; overflow: hidden; }
+.answerInner p {
+  margin: 0;
+  padding: 0 1rem .95rem 2.95rem;
+  font-size: .84rem;
+  line-height: 1.6;
+  color: #42594d;
+  overflow-wrap: anywhere;
+}
+
+.support {
+  grid-area: support;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: .85rem;
+  padding: 1rem;
+  border: 1px solid #285747;
+  border-radius: 1rem;
+  color: #f4fff9;
+  background: radial-gradient(ellipse at 0% 0%, #1b5945, transparent 78%), linear-gradient(130deg, #0b3025, #092119);
+  box-shadow: 0 14px 25px -19px #082c2188, inset 0 1px 0 #ffffff18;
+}
+.supportIcon { display: grid; place-items: center; flex: none; width: 2.65rem; height: 2.65rem; border: 1px solid #b5efcf30; border-radius: .7rem; color: #9ae5bf; background: #b5efcf12; }
+.supportCopy { min-width: 0; }
+.supportCopy h3 { font-family: var(--font-urbanist), Urbanist, system-ui, sans-serif; font-size: 1.05rem; font-weight: 750; line-height: 1.2; }
+.supportCopy p { margin-top: .3rem; color: #c4d8cd; font-size: .78rem; line-height: 1.5; }
+.cta { display: inline-flex; align-items: center; gap: .4rem; margin-top: .6rem; min-height: 28px; color: #a5efc9; font-size: .8rem; font-weight: 700; }
+.cta svg { flex: none; transition: transform 250ms var(--ease); }
+.cta:focus-visible { outline: 2px solid #a5efc9; outline-offset: 3px; border-radius: 3px; }
+
+@media (hover: hover) {
+  .item:not([data-open='true']):hover { background: #eff4ef; }
+  .trigger:hover { color: var(--forest); }
+  .cta:hover { color: #d6ffe9; }
+  .cta:hover svg { transform: translate(2px, -2px); }
+}
+
+.section[data-visible='true'] .header { animation: reveal 500ms var(--ease) both; }
+.section[data-visible='true'] .accordion { animation: reveal 600ms var(--ease) 60ms both; }
+.section[data-visible='true'] .support { animation: reveal 600ms var(--ease) 120ms both; }
+@keyframes reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 767px) {
+  .section { padding-block: 2.5rem; }
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'header' 'accordion' 'support'; grid-template-rows: auto; gap: .95rem; }
+  .title { font-size: clamp(1.9rem, 7vw, 2.45rem); margin: .6rem 0; }
+  .intro { max-width: none; font-size: .86rem; }
+  .accordion { padding: .25rem; border-radius: 1rem; }
+  .trigger { grid-template-columns: 1.25rem minmax(0, 1fr) 1.6rem; gap: .5rem; padding: .8rem .65rem; min-height: 3.25rem; }
+  .questionText { font-size: .96rem; }
+  .answerInner p { padding: 0 .75rem .9rem 2.4rem; font-size: .83rem; }
+  .support { padding: .85rem; }
+  .cta { min-height: 44px; margin-top: .1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section *, .section *::before, .section *::after { animation: none !important; transition: none !important; }
+}
