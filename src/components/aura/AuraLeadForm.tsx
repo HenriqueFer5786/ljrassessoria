@@ -2,12 +2,13 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
+import { Building2, UsersRound, UserRound, TrendingDown, RefreshCw, ShieldPlus, ScanSearch, Check, type LucideIcon } from 'lucide-react';
 import { ScrollWordReveal } from '@/components/ui/ScrollWordReveal';
 
 type Option = {
   value: string;
   label: string;
-  icon?: string;
+  icon: LucideIcon;
   hint?: string;
 };
 
@@ -37,6 +38,8 @@ function LuxurySelect({
 
   const selectedOption = options.find((o) => o.value === value) || options[0];
 
+  const SelectedIcon = selectedOption.icon;
+
   return (
     <div ref={containerRef} className="relative">
       <label className="block text-xs font-mono font-semibold text-white/80 uppercase mb-2">
@@ -49,9 +52,9 @@ function LuxurySelect({
           open ? 'border-emerald-400 ring-2 ring-emerald-400/20' : 'border-white/20 hover:border-white/40'
         }`}
       >
-        <div className="flex items-center gap-2.5 truncate">
-          {selectedOption.icon && <span className="text-emerald-400 shrink-0">{selectedOption.icon}</span>}
-          <span className="font-medium text-white truncate">{selectedOption.label}</span>
+        <div className="flex min-w-0 items-center gap-2.5">
+          <SelectedIcon size={18} strokeWidth={1.7} className="text-emerald-300 shrink-0" aria-hidden="true" />
+          <span className="min-w-0 font-medium text-white break-words">{selectedOption.label}</span>
         </div>
         <svg
           className={`w-4 h-4 text-white/60 transition-transform duration-300 shrink-0 ml-2 ${
@@ -70,6 +73,7 @@ function LuxurySelect({
         <div className="absolute left-0 right-0 top-full mt-2 z-50 bg-[#061510]/95 backdrop-blur-2xl border border-emerald-500/30 rounded-2xl shadow-2xl p-1.5 space-y-1 overflow-hidden animate-[fadeIn_0.2s_ease-out]">
           {options.map((opt) => {
             const isSelected = opt.value === value;
+            const Icon = opt.icon;
             return (
               <button
                 key={opt.value}
@@ -84,15 +88,13 @@ function LuxurySelect({
                     : 'text-white/80 hover:bg-white/10 hover:text-white'
                 }`}
               >
-                <div className="flex items-center gap-2.5">
-                  <span className={isSelected ? 'text-emerald-400' : 'text-white/40'}>
-                    {opt.icon || '✦'}
-                  </span>
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <Icon size={17} strokeWidth={1.7} className={`shrink-0 ${isSelected ? 'text-emerald-300' : 'text-white/55'}`} aria-hidden="true" />
                   <span>{opt.label}</span>
                 </div>
                 {isSelected && (
-                  <span className="text-emerald-400 text-[11px] font-bold font-mono tracking-wider ml-2">
-                    ✓ ATIVO
+                  <span className="text-emerald-300 shrink-0 ml-2">
+                    <Check size={14} strokeWidth={2} aria-label="Selecionado" />
                   </span>
                 )}
               </button>
@@ -140,16 +142,16 @@ export function AuraLeadForm() {
   }, []);
 
   const profileOptions: Option[] = [
-    { value: 'Empresarial (PME ou MEI)', label: 'Empresarial (PME ou MEI)', icon: '🏢' },
-    { value: 'Familiar (Pais, Filhos e Cônjuge)', label: 'Familiar (Pais, Filhos e Cônjuge)', icon: '👨‍👩‍👧‍👦' },
-    { value: 'Individual ou Profissional Autônomo', label: 'Individual ou Profissional Autônomo', icon: '👤' },
+    { value: 'Empresarial (PME ou MEI)', label: 'Empresarial (PME ou MEI)', icon: Building2 },
+    { value: 'Familiar (Pais, Filhos e Cônjuge)', label: 'Familiar (Pais, Filhos e Cônjuge)', icon: UsersRound },
+    { value: 'Individual ou Profissional Autônomo', label: 'Individual ou Profissional Autônomo', icon: UserRound },
   ];
 
   const intentOptions: Option[] = [
-    { value: 'Reduzir custos do plano atual', label: 'Reduzir custos do plano atual', icon: '📉' },
-    { value: 'Trocar de plano sem cumprir carência (Portabilidade)', label: 'Trocar de plano sem cumprir carência (Portabilidade)', icon: '🔄' },
-    { value: 'Contratar um novo plano pela primeira vez', label: 'Contratar um novo plano pela primeira vez', icon: '✨' },
-    { value: 'Auditar faturas e reajustes abusivos', label: 'Auditar faturas e reajustes da minha empresa', icon: '🔍' },
+    { value: 'Reduzir custos do plano atual', label: 'Reduzir custos do plano atual', icon: TrendingDown },
+    { value: 'Trocar de plano sem cumprir carência (Portabilidade)', label: 'Trocar de plano sem cumprir carência (Portabilidade)', icon: RefreshCw },
+    { value: 'Contratar um novo plano pela primeira vez', label: 'Contratar um novo plano pela primeira vez', icon: ShieldPlus },
+    { value: 'Auditar faturas e reajustes abusivos', label: 'Auditar faturas e reajustes da minha empresa', icon: ScanSearch },
   ];
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -258,7 +260,7 @@ export function AuraLeadForm() {
               </svg>
             </button>
             <p className="text-center text-xs text-white/40 pt-2 font-sans">
-              ✦ Atendimento rápido de segunda a sexta • Sem compromisso
+              Atendimento rápido de segunda a sexta • Sem compromisso
             </p>
           </form>
         </div>
