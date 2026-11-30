@@ -17,6 +17,7 @@ export function AuraComparison() {
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(comparisons[0].id);
 
   useEffect(() => {
     const element = sectionRef.current;
@@ -86,6 +87,56 @@ export function AuraComparison() {
             );
           })}
         </table>
+
+        <div className={styles.mobileComparison}>
+          <div className={styles.mobileToolbar}>
+            <span>Compare os 5 critérios</span>
+            <span>Toque para explorar</span>
+          </div>
+          <div className={styles.mobileList}>
+            {comparisons.map(({ id, feature, ljr, others, detail, icon: Icon }, index) => {
+              const open = mobileExpanded === id;
+              return (
+                <div key={id} className={styles.mobileItem} data-open={open}>
+                  <h3 className={styles.mobileQuestion}>
+                    <button
+                      id={`mobile-comparison-trigger-${id}`}
+                      type="button"
+                      aria-expanded={open}
+                      aria-controls={`mobile-comparison-panel-${id}`}
+                      className={styles.mobileTrigger}
+                      onClick={() => setMobileExpanded(previous => previous === id ? null : id)}
+                    >
+                      <span className={styles.mobileIcon}><Icon size={18} strokeWidth={1.7} aria-hidden="true" /></span>
+                      <span className={styles.mobileFeature}>{feature}</span>
+                      <span className={styles.mobileIndex} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                      <ChevronDown className={styles.mobileChevron} size={17} strokeWidth={1.8} aria-hidden="true" />
+                    </button>
+                  </h3>
+                  <div id={`mobile-comparison-panel-${id}`} aria-labelledby={`mobile-comparison-trigger-${id}`} role="region" hidden={!open} className={styles.mobilePanel}>
+                    <div className={styles.mobilePair}>
+                      <div className={styles.mobileLjr}>
+                        <div className={styles.mobileBrand}>
+                          <span className={styles.mobileBrandMark}><Image src="/images/brand/monograma-white.png" alt="" fill sizes="18px" className={styles.logo} /></span>
+                          <span>LJR Assessoria</span>
+                        </div>
+                        <p>{ljr}</p>
+                      </div>
+                      <div className={styles.mobileMarket}>
+                        <div className={styles.mobileMarketTitle}>Outras corretoras</div>
+                        <p>{others}</p>
+                      </div>
+                    </div>
+                    <details className={styles.mobileTip}>
+                      <summary><CircleHelp size={15} strokeWidth={1.7} aria-hidden="true" /><span>O que vale observar</span><ChevronDown size={14} aria-hidden="true" /></summary>
+                      <p>{detail}</p>
+                    </details>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
 
         <footer className={styles.footer}>
           <p>Mais clareza para escolher. Mais suporte depois da contratação.</p>
