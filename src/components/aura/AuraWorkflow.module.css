@@ -151,7 +151,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 4.5rem;
+  width: 5.6rem;
   aspect-ratio: 1;
   border: 1px solid #d9fff33d;
   border-radius: 1rem;
@@ -162,8 +162,8 @@
 }
 
 .iconTile svg {
-  width: 2.2rem;
-  height: 2.2rem;
+  width: 4.3rem;
+  height: 4.3rem;
 }
 
 .stageText { animation: reveal 350ms var(--ease) both; }
@@ -205,10 +205,15 @@
 }
 
 .progress > span[data-filled='true']::after { transform: scaleX(1); }
-.progress > span[data-current='true']::after { background: var(--accent); }
+.progress > span[data-current='true']::after { background: var(--accent); transform: scaleX(1); }
+.section[data-running='true'] .progress > span[data-current='true']::after {
+  animation: progressFill var(--cycle-duration) linear both;
+}
+@keyframes progressFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 .timeline {
-  --rail-x: 1.75rem;
+  --marker-left: .825rem;
+  --rail-x: calc(var(--marker-left) + var(--marker-size) / 2);
   --marker-top: .85rem;
   --marker-size: 1.85rem;
   display: grid;
@@ -245,12 +250,12 @@
 
 .step {
   display: grid;
-  grid-template-columns: var(--marker-size) minmax(0, 1fr) 1rem;
+  grid-template-columns: var(--marker-size) minmax(0, 1fr);
   align-items: start;
   gap: .75rem;
   width: 100%;
   min-width: 0;
-  padding: var(--marker-top) .825rem;
+  padding: var(--marker-top) var(--marker-left);
   border-radius: .85rem;
   background: transparent;
   text-align: left;
@@ -327,17 +332,8 @@
   line-height: 1.5;
 }
 
-.arrow {
-  color: #73837b;
-  margin-top: .35rem;
-  transition: transform 300ms var(--ease), color 250ms;
-}
-
-.item[data-selected='true'] .arrow { color: var(--forest); transform: translateX(2px); }
-
 @media (hover: hover) {
   .step:hover { background: #edf2ed; }
-  .step:hover .arrow { transform: translateX(2px); color: var(--forest); }
 }
 
 .section[data-visible='true'] .header { animation: reveal 500ms var(--ease) both; }
@@ -370,12 +366,12 @@
   .visualFooter { grid-area: foot; min-width: 0; }
   .stage { grid-area: icon; margin: 0; min-height: 4.5rem; }
   .orbit { width: 4.5rem; }
-  .iconTile { width: 3.25rem; border-radius: .75rem; }
-  .iconTile svg { width: 1.6rem; height: 1.6rem; }
+  .iconTile { width: 3.6rem; border-radius: .85rem; }
+  .iconTile svg { width: 2.6rem; height: 2.6rem; }
   .stageText p { font-size: 1.15rem; }
   .progress { margin-top: .65rem; }
-  .timeline { --rail-x: 1.45rem; --marker-top: .75rem; --marker-size: 1.75rem; padding: .25rem; border-radius: 1rem; }
-  .step { padding: var(--marker-top) .575rem; gap: .6rem; }
+  .timeline { --marker-left: .575rem; --marker-top: .75rem; --marker-size: 1.75rem; padding: .25rem; border-radius: 1rem; }
+  .step { padding: var(--marker-top) var(--marker-left); gap: .6rem; }
   .stepTitle { font-size: 1rem; }
   .stepDescription { font-size: .8rem; }
 }
@@ -385,4 +381,57 @@
     animation: none !important;
     transition: none !important;
   }
+}
+
+.innerOrbit {
+  position: absolute;
+  width: 6.6rem;
+  aspect-ratio: 1;
+  border: 1px dashed #a6efd233;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.section[data-running='true'] .orbit::after { animation: orbitSpin 7s linear infinite; }
+.section[data-running='true'] .innerOrbit { animation: orbitSpin 22s linear infinite reverse; }
+.section[data-running='true'] .iconTile { animation: iconIn 450ms var(--ease) both; }
+.section[data-running='true'] .glyphDraw { stroke-dasharray: 180; animation: glyphReveal 1s var(--ease) both; }
+.section[data-running='true'] .checkDraw { stroke-dasharray: 35; animation: checkReveal 750ms var(--ease) 200ms both; }
+.section[data-running='true'] .scanBeam { animation: scan 2.4s ease-in-out infinite; }
+.barOne, .barTwo, .barThree { transform-box: fill-box; transform-origin: center bottom; }
+.section[data-running='true'] .barOne { animation: growBar 650ms var(--ease) 60ms both; }
+.section[data-running='true'] .barTwo { animation: growBar 650ms var(--ease) 170ms both; }
+.section[data-running='true'] .barThree { animation: growBar 650ms var(--ease) 280ms both; }
+.waveOne, .waveTwo, .waveThree { transform-box: fill-box; transform-origin: center; }
+.section[data-running='true'] .waveOne { animation: wave 1.2s ease-in-out infinite; }
+.section[data-running='true'] .waveTwo { animation: wave 1.2s ease-in-out 150ms infinite; }
+.section[data-running='true'] .waveThree { animation: wave 1.2s ease-in-out 300ms infinite; }
+.section[data-running='true'] .item[data-selected='true'] .stepMarker svg { animation: markerIn 450ms var(--ease) both; }
+.visualFooter { min-width: 0; }
+.stageText { min-height: 2.35em; }
+.stepHeading { min-width: 0; }
+.stepDescription { overflow-wrap: anywhere; }
+@keyframes orbitSpin { from { transform: rotate(-35deg); } to { transform: rotate(325deg); } }
+@keyframes glyphReveal { from { stroke-dashoffset: 180; opacity: .3; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes checkReveal { from { stroke-dashoffset: 35; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes scan { 0%, 100% { transform: translateY(-4px); opacity: .3; } 50% { transform: translateY(23px); opacity: 1; } }
+@keyframes growBar { from { transform: scaleY(.12); opacity: .25; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes wave { 0%, 100% { transform: scaleY(.6); } 50% { transform: scaleY(1.15); } }
+@keyframes markerIn { from { transform: scale(.7); opacity: .4; } to { transform: scale(1); opacity: 1; } }
+@media (max-width: 767px) {
+  .section { padding-block: 2.5rem; }
+  .visual { grid-template-columns: minmax(0, 1fr) 5rem; gap: .6rem; }
+  .innerOrbit { width: 3.9rem; }
+  .stageText { min-height: 2.5rem; display: flex; align-items: center; }
+  .stepTitle { font-size: 1rem; overflow-wrap: anywhere; }
+  .stepDescription { font-size: .82rem; line-height: 1.5; }
+  .stepHeading { align-items: baseline; }
+}
+@media (max-width: 359px) {
+  .section { padding-inline: .75rem; }
+  .visual { grid-template-columns: minmax(0, 1fr) 4.5rem; padding: .8rem; }
+  .timeline { --marker-size: 1.6rem; --marker-left: .45rem; }
+  .step { gap: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section *, .section *::before, .section *::after { animation: none !important; transition: none !important; }
 }
