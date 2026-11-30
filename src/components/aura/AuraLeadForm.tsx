@@ -107,6 +107,16 @@ function LuxurySelect({
 export function AuraLeadForm() {
   const [name, setName] = useState('');
   const [profile, setProfile] = useState('Empresarial (PME ou MEI)');
+  useEffect(() => {
+    const allowed = ['Empresarial (PME ou MEI)', 'Familiar (Pais, Filhos e Cônjuge)', 'Individual ou Profissional Autônomo'];
+    const selectProfile = (event: Event) => {
+      const profile = (event as CustomEvent<unknown>).detail;
+      if (typeof profile === 'string' && allowed.includes(profile)) setProfile(profile);
+    };
+    window.addEventListener('ljr:select-profile', selectProfile);
+    return () => window.removeEventListener('ljr:select-profile', selectProfile);
+  }, []);
+
   const [intent, setIntent] = useState('Reduzir custos do plano atual');
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
