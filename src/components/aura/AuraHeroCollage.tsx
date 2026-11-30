@@ -8,7 +8,7 @@ export function AuraHeroCollage() {
         <div className="relative w-full aspect-[1024/571]">
           <Image
             src="/images/hero-banner.jpg"
-            alt="LJR Assessoria — Planos de Saúde com Estratégia. Não apenas preço."
+            alt="LJR Assessoria: Planos de Saúde com Estratégia. Não apenas preço."
             fill
             className="object-cover"
             priority

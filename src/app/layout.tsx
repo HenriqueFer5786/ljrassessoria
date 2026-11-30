@@ -28,7 +28,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'LJR Assessoria — Planos de Saúde para Empresas, Você e Famílias',
+  title: 'LJR Assessoria | Planos de Saúde para Empresas, Você e Famílias',
   description: 'Consultoria especializada em planos de saúde em Alfenas e região. Análise técnica, redução de custos e pós-venda contínuo sem custo para o cliente.',
   ...(site.origin ? { metadataBase: new URL(site.origin) } : {}),
   robots: { index: site.indexable, follow: site.indexable },

@@ -83,7 +83,7 @@ export function AuraStackingCards() {
                   </a>
                 </div>
                  <div className={styles.visual} aria-hidden="true">
-                  <div className={styles.visualTop}><span>LJR / SOLUÇÕES</span><span>{card.step} — 03</span></div>
+                  <div className={styles.visualTop}><span>LJR / SOLUÇÕES</span><span>{card.step} / 03</span></div>
                   <div className={styles.scene}>
                     <div className={styles.ringOuter} />
                     <div className={styles.ringInner} />
