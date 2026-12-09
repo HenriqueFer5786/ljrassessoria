@@ -5,6 +5,7 @@ import '@/styles/globals.css';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { organizationSchema } from '@/lib/seo';
 import { site } from '@/config/site';
+import { ContactModal } from '@/components/conversion/ContactModal';
 
 const urbanist = Urbanist({
   subsets: ['latin'],
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip-link" href="#main-content">Ir para o conteúdo</a>
         <JsonLd data={organizationSchema()} />
         <main id="main-content" className="w-full min-w-0">{children}</main>
+        <ContactModal />
       </body>
     </html>
   );

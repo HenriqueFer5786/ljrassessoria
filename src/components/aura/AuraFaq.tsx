@@ -94,7 +94,7 @@ export function AuraFaq() {
           <div className={styles.supportCopy}>
             <h3>Ainda ficou alguma dúvida?</h3>
             <p>Converse diretamente com nossa equipe.</p>
-            <a href="#contato" className={styles.cta}>Falar com especialista <ArrowUpRight size={15} strokeWidth={1.9} aria-hidden="true" /></a>
+            <a href="#contato" data-contact-message="" className={styles.cta}>Falar com especialista <ArrowUpRight size={15} strokeWidth={1.9} aria-hidden="true" /></a>
           </div>
         </aside>
       </div>

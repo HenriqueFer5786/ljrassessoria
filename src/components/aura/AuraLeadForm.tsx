@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { Building2, UsersRound, UserRound, TrendingDown, RefreshCw, ShieldPlus, ScanSearch, Check, type LucideIcon } from 'lucide-react';
+import { openContactModal } from '@/components/conversion/ContactModal';
 import { ScrollWordReveal } from '@/components/ui/ScrollWordReveal';
 
 type Option = {
@@ -156,10 +157,10 @@ export function AuraLeadForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const cleanName = name.trim() || 'Olá';
-    const message = `Olá, LJR Assessoria! Meu nome é ${cleanName}. Gostaria de ${intent.toLowerCase()} para modalidade ${profile}.`;
-    const whatsappUrl = `https://wa.me/5535999999999?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    const cleanName = name.trim();
+    const introduction = cleanName ? ` Meu nome é ${cleanName}.` : '';
+    const message = `Olá, LJR Assessoria!${introduction} Gostaria de ${intent.toLowerCase()} para modalidade ${profile}.`;
+    openContactModal(message);
   };
 
   return (

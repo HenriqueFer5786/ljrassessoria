@@ -91,7 +91,7 @@ export function AuraAudienceProfiles() {
           </div>
 
           <a
-            href="#contato"
+            href="#contato" data-contact-message="Olá, LJR Assessoria! Gostaria de conversar sobre planos empresariais."
             className="w-full text-center bg-[#081813] hover:bg-black text-white font-sans font-semibold py-4 rounded-full transition-all duration-300 hover:scale-[1.02] shadow-xl"
           >
             Falar com Especialista em PME
@@ -142,7 +142,7 @@ export function AuraAudienceProfiles() {
           </div>
 
           <a
-            href="#contato"
+            href="#contato" data-contact-message="Olá, LJR Assessoria! Gostaria de conversar sobre planos individuais ou familiares."
             className="w-full text-center bg-[#ff5a3d] hover:bg-[#e04a2f] text-white font-sans font-semibold py-4 rounded-full transition-all duration-300 hover:scale-[1.02] shadow-xl shadow-[#ff5a3d]/25"
           >
             Falar com Especialista Individual

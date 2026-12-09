@@ -140,7 +140,7 @@ export function AuraComparison() {
 
         <footer className={styles.footer}>
           <p>Mais clareza para escolher. Mais suporte depois da contratação.</p>
-          <a href="#contato" className={styles.cta}>Fazer comparativo gratuito <ArrowRight size={17} aria-hidden="true" /></a>
+          <a href="#contato" data-contact-message="" className={styles.cta}>Fazer comparativo gratuito <ArrowRight size={17} aria-hidden="true" /></a>
         </footer>
       </div>
     </section>

@@ -96,7 +96,7 @@ export function AuraHeader() {
 
             {/* Right Action Button */}
             <a
-              href="#contato"
+              href="#contato" data-contact-message=""
               className="bg-[#111111] hover:bg-black text-white text-xs sm:text-sm font-medium px-3 sm:px-5 py-2.5 rounded-full shadow-md shadow-black/20 transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2 shrink-0 font-sans"
             >
               <span>Fale com a LJR</span>

@@ -94,7 +94,7 @@ export function AuraHero() {
 
           <div className={`mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 animate-fade-in-delayed ${styles.actions}`}>
             <a
-              href="#contato"
+              href="#contato" data-contact-message=""
               className="group justify-center bg-[#111111] text-white text-sm font-medium px-7 py-3.5 rounded-full shadow-xl shadow-black/25 flex items-center gap-2 hover:bg-black transition-all duration-300 hover:scale-105 active:scale-95 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-[#ff5a3d]/40 font-sans"
             >
               <span>Solicitar Atendimento Gratuito</span>

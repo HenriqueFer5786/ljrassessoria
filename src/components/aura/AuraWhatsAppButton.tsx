@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { defaultContactMessage } from '@/lib/contact';
 
 export function AuraWhatsAppButton() {
   const [hovered, setHovered] = useState(false);
@@ -25,9 +26,7 @@ export function AuraWhatsAppButton() {
     return () => observer.disconnect();
   }, []);
 
-  const phoneNumber = '5535999999999'; // número comercial LJR
-  const defaultMessage = 'Olá, LJR Assessoria! Gostaria de receber uma consultoria sobre planos de saúde.';
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(defaultMessage)}`;
+
 
   return (
     <aside
@@ -48,9 +47,8 @@ export function AuraWhatsAppButton() {
 
       {/* Official WhatsApp Button */}
       <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
+        href="#contato"
+        data-contact-message={defaultContactMessage}
         aria-label="Iniciar conversa no WhatsApp com LJR Assessoria"
         className="group relative w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl shadow-[#25D366]/40 hover:shadow-[#25D366]/60 transition-all duration-300 hover:scale-110 active:scale-95"
       >
